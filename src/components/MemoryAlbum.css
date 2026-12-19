@@ -111,6 +111,25 @@
   transition: transform 450ms ease;
 }
 
+.memory-card__image-fallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-content: center;
+  justify-items: center;
+  gap: 0.65rem;
+  background:
+    radial-gradient(circle at center, rgb(230 202 154 / 12%), transparent 58%),
+    #211923;
+  color: rgb(247 240 229 / 72%);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+
+.memory-card__image-fallback svg {
+  color: #e6ca9a;
+}
+
 .memory-card__button:hover .memory-card__image {
   transform: scale(1.035);
 }
