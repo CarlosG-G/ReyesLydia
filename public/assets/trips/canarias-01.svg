@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="coast" x2="0" y2="1">
+      <stop stop-color="#b7e0df"/>
+      <stop offset=".58" stop-color="#58a7ae"/>
+      <stop offset=".59" stop-color="#287787"/>
+      <stop offset="1" stop-color="#173d56"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#coast)" d="M0 0h800v520H0z"/>
+  <circle cx="596" cy="132" r="58" fill="#fff0c8"/>
+  <path fill="#4b6d74" d="m0 330 155-143 110 114 161-180 170 188 104-117 100 95v233H0z"/>
+  <path fill="#d6b287" d="M0 365c142-21 260-9 378 28 126 40 270 24 422-10v137H0z"/>
+  <path fill="#6cc2c3" d="M0 407c125-24 233-17 365 13 145 33 287 18 435-12v112H0z"/>
+  <g fill="#fff8e9" font-family="Arial,sans-serif" text-anchor="middle">
+    <text x="400" y="462" font-size="24" letter-spacing="5">IMAGEN PROVISIONAL</text>
+    <text x="400" y="495" font-size="16" letter-spacing="3">CANARIAS · 01</text>
+  </g>
+</svg>

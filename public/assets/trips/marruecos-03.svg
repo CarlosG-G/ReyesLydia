@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="morning" x2="0" y2="1">
+      <stop stop-color="#fad9ae"/>
+      <stop offset=".62" stop-color="#e59c79"/>
+      <stop offset=".63" stop-color="#668b9a"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#morning)" d="M0 0h800v520H0z"/>
+  <circle cx="620" cy="164" r="61" fill="#fff0c5"/>
+  <path fill="#9c5e58" d="M0 355 122 267l96 66 138-150 142 151 99-82 203 116v152H0z"/>
+  <path fill="#efd0a0" d="M0 382c127-46 233-37 367 2s252 32 433-13v149H0z"/>
+  <path fill="#8a493e" d="M112 406V253h38v153m-63-153 44-57 43 57zM634 410V244h38v166m-64-166 45-59 44 59z"/>
+  <g fill="#fff8e9" font-family="Arial,sans-serif" text-anchor="middle">
+    <text x="400" y="462" font-size="24" letter-spacing="5">IMAGEN PROVISIONAL</text>
+    <text x="400" y="495" font-size="16" letter-spacing="3">MARRUECOS · 03</text>
+  </g>
+</svg>

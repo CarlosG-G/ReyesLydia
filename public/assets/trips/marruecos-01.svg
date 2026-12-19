@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#f8d7a2"/>
+      <stop offset="1" stop-color="#e78c55"/>
+    </linearGradient>
+    <linearGradient id="dune" x2="0" y2="1">
+      <stop stop-color="#eab06f"/>
+      <stop offset="1" stop-color="#a44f3c"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h800v520H0z"/>
+  <circle cx="602" cy="145" r="57" fill="#fff1c8" opacity=".8"/>
+  <path fill="#d77d50" d="M0 350c124-115 231-101 355-20 142 94 273 71 445-40v230H0z"/>
+  <path fill="url(#dune)" d="M0 421c151-94 259-53 394 10 151 71 265 25 406-53v142H0z"/>
+  <path fill="#7f463c" d="M0 478c162-44 265-6 400 25 150 35 267 6 400-27v44H0z"/>
+  <g fill="#fff8e9" font-family="Arial,sans-serif" text-anchor="middle">
+    <text x="400" y="462" font-size="24" letter-spacing="5">IMAGEN PROVISIONAL</text>
+    <text x="400" y="495" font-size="16" letter-spacing="3">MARRUECOS · 01</text>
+  </g>
+</svg>

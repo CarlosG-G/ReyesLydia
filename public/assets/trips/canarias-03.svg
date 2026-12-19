@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="island-sky" x2="0" y2="1">
+      <stop stop-color="#f1c99b"/>
+      <stop offset=".61" stop-color="#e79278"/>
+      <stop offset=".62" stop-color="#4f9aab"/>
+      <stop offset="1" stop-color="#225c73"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#island-sky)" d="M0 0h800v520H0z"/>
+  <circle cx="385" cy="152" r="68" fill="#fff0c6"/>
+  <path fill="#58695f" d="M0 350c114-104 215-122 326-66 89 45 189 42 290-19 60-36 122-37 184-18v273H0z"/>
+  <path fill="#f2d5a5" d="M0 390c170-27 279-10 398 30 134 44 266 36 402-6v106H0z"/>
+  <g fill="#315c58">
+    <path d="M117 353V198h18v155zm8-164c-48-2-75-28-81-62 43-2 74 14 81 62zm2-6c8-46 39-68 81-66-4 35-32 62-81 66zm-2-25c-32-37-29-70-2-101 30 28 32 60 2 101z"/>
+    <path d="M669 361V209h17v152zm7-147c-45-3-69-27-74-58 40-2 68 13 74 58zm2-5c8-42 37-62 75-60-4 32-30 57-75 60z"/>
+  </g>
+  <g fill="#fff8e9" font-family="Arial,sans-serif" text-anchor="middle">
+    <text x="400" y="462" font-size="24" letter-spacing="5">IMAGEN PROVISIONAL</text>
+    <text x="400" y="495" font-size="16" letter-spacing="3">CANARIAS · 03</text>
+  </g>
+</svg>

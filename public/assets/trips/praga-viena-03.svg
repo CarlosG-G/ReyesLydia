@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="title description">
+  <title id="title">Ilustración provisional de Praga y Viena</title>
+  <desc id="description">Ilustración de prueba para una tarjeta del viaje a Praga y Viena.</desc>
+  <rect width="800" height="520" fill="#b8ced0"/>
+  <path d="M0 365c135-35 244-25 388 0s249 31 412-11v166H0z" fill="#648a83"/>
+  <path d="M93 365V206h118v159zm144 0V156h149v209zm174 0V214h106v151zm132 0V182h164v183z" fill="#d2a27c"/>
+  <path d="m237 156 75-62 75 62zm306 26 82-66 82 66z" fill="#705052"/>
+  <path d="M273 365V267a38 38 0 0 1 76 0v98z" fill="#f1dfbd"/>
+  <path d="M121 242h29v48h-29zm62 0h29v48h-29zm244 5h31v48h-31zm61 0h31v48h-31zm170-3h36v50h-36zm62 0h36v50h-36z" fill="#f4e5c7"/>
+  <rect x="0" y="478" width="800" height="42" fill="#30272a" opacity=".84"/>
+  <text x="400" y="506" fill="#fff4e3" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="3" text-anchor="middle">RECUERDO PROVISIONAL · PRAGA Y VIENA</text>
+</svg>

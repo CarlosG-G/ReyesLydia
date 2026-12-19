@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="castle-sky" x2="0" y2="1">
+      <stop stop-color="#c5d6e5"/>
+      <stop offset="1" stop-color="#f1c299"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#castle-sky)" d="M0 0h800v520H0z"/>
+  <circle cx="181" cy="130" r="47" fill="#fff1d2"/>
+  <path fill="#697386" d="M0 382h800v138H0z"/>
+  <path fill="#d8a277" d="M100 380V219h122v-53l41 36 39-36v53h117V194l43 35 39-35v-45l42 35 43-35 42 35v197z"/>
+  <path fill="#785466" d="M130 218h42v-87l31-52 31 52v87m96 0h42v-87l31-52 31 52v87m101 0h42v-87l31-52 31 52v87"/>
+  <path fill="#f4d8b2" d="M173 267h34v48h-34zm90 0h34v48h-34zm89 0h34v48h-34zm91 0h34v48h-34zm90 0h34v48h-34z"/>
+  <path fill="#413d51" d="M360 380V292c0-53 80-53 80 0v88z"/>
+  <g fill="#fff8e9" font-family="Arial,sans-serif" text-anchor="middle">
+    <text x="400" y="462" font-size="24" letter-spacing="5">IMAGEN PROVISIONAL</text>
+    <text x="400" y="495" font-size="16" letter-spacing="3">POLONIA · 02</text>
+  </g>
+</svg>

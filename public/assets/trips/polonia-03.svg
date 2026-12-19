@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="winter-sky" x2="0" y2="1">
+      <stop stop-color="#c9d8e6"/>
+      <stop offset="1" stop-color="#ecc8b3"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#winter-sky)" d="M0 0h800v520H0z"/>
+  <circle cx="622" cy="117" r="44" fill="#fff4dd"/>
+  <path fill="#79808f" d="M0 334h800v186H0z"/>
+  <path fill="#a76367" d="m73 251 91-83 98 83v181H73z"/>
+  <path fill="#e1ae79" d="m253 219 113-103 119 103v213H253z"/>
+  <path fill="#6d647e" d="m465 252 96-88 105 88v180H465z"/>
+  <path fill="#f2d9bd" d="M128 272h38v49h-38zm77 0h37v49h-37zm95-3h39v52h-39zm75 0h39v52h-39zm94 8h37v48h-37zm73 0h37v48h-37z"/>
+  <path fill="#fbf4e8" d="M0 432c171-29 266 1 400 16 142 16 272-9 400-22v94H0z"/>
+  <g fill="#fff8e9" font-family="Arial,sans-serif" text-anchor="middle">
+    <text x="400" y="462" font-size="24" letter-spacing="5">IMAGEN PROVISIONAL</text>
+    <text x="400" y="495" font-size="16" letter-spacing="3">POLONIA · 03</text>
+  </g>
+</svg>

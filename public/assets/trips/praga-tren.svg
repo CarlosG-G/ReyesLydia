@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="title description">
+  <title id="title">Ilustración provisional de un tren en Praga</title>
+  <desc id="description">Ilustración de prueba hasta añadir la foto real del tren durante el viaje a Praga.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#b9d8db"/>
+      <stop offset="1" stop-color="#f0d7b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <circle cx="640" cy="88" r="44" fill="#fff1cd"/>
+  <path d="M0 280 90 225l75 46 106-108 92 105 93-72 105 90 83-62 156 82v144H0z" fill="#748a85"/>
+  <path d="M55 279h690v105H55z" rx="18" fill="#f3e7d4" stroke="#573f42" stroke-width="8"/>
+  <path d="M55 279h690v38H55z" fill="#8d4e4b"/>
+  <path d="M117 331h93v54h-93zm146 0h93v54h-93zm146 0h93v54h-93zm146 0h93v54h-93z" fill="#63818a"/>
+  <path d="M0 390h800" stroke="#42383b" stroke-width="18"/>
+  <path d="M150 390v31m125-31v31m125-31v31m125-31v31m125-31v31" stroke="#42383b" stroke-width="8"/>
+  <rect x="0" y="408" width="800" height="42" fill="#30272a" opacity=".84"/>
+  <text x="400" y="436" fill="#fff4e3" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="3" text-anchor="middle">IMAGEN PROVISIONAL</text>
+</svg>

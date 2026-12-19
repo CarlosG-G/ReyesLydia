@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="volcano-sky" x2="0" y2="1">
+      <stop stop-color="#d4e5e0"/>
+      <stop offset="1" stop-color="#f2b88a"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#volcano-sky)" d="M0 0h800v520H0z"/>
+  <circle cx="170" cy="136" r="51" fill="#fff2cf"/>
+  <path fill="#94786d" d="M0 369 235 198l102 99 118-192 112 177 66-85 167 144v179H0z"/>
+  <path fill="#4b5057" d="m310 297 145-192 139 192-98-55-41 42-38-48z"/>
+  <path fill="#be7963" d="M0 392c158-37 273-17 385 24 144 52 266 42 415-7v111H0z"/>
+  <path fill="#d5aa7d" d="M0 447c179-49 294-4 419 27 134 34 251 8 381-23v69H0z"/>
+  <g fill="#fff8e9" font-family="Arial,sans-serif" text-anchor="middle">
+    <text x="400" y="462" font-size="24" letter-spacing="5">IMAGEN PROVISIONAL</text>
+    <text x="400" y="495" font-size="16" letter-spacing="3">CANARIAS · 02</text>
+  </g>
+</svg>

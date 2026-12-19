@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-labelledby="title description">
+  <title id="title">Ilustración provisional de una torre del reloj</title>
+  <desc id="description">Ilustración de prueba hasta añadir la foto real de la réplica del Big Ben en Canarias.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f2d8ab"/>
+      <stop offset="1" stop-color="#e7a981"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#c88a5b"/>
+      <stop offset="1" stop-color="#8f5845"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="650" cy="106" r="52" fill="#fff1cd" opacity=".8"/>
+  <path d="M0 400c115-54 180-47 300 0s222 52 500-10v110H0z" fill="#8d8e6e"/>
+  <path d="M315 455V192l39-31 6-84 39-41 39 41 6 84 39 31v263z" fill="url(#stone)" stroke="#754838" stroke-width="8"/>
+  <path d="M347 193h103v34H347zM357 108h83v14h-83zM374 72h49v18h-49z" fill="#f3d9ae"/>
+  <circle cx="398" cy="267" r="53" fill="#f3d9ae" stroke="#754838" stroke-width="9"/>
+  <circle cx="398" cy="267" r="6" fill="#754838"/>
+  <path d="m398 267 2-36m-2 36 27 9" fill="none" stroke="#754838" stroke-linecap="round" stroke-width="7"/>
+  <path d="M330 455V342h137v113z" fill="#74483b"/>
+  <path d="M360 455v-70a38 38 0 0 1 76 0v70z" fill="#f3d9ae"/>
+  <rect x="0" y="458" width="800" height="42" fill="#30272a" opacity=".82"/>
+  <text x="400" y="486" fill="#fff4e3" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="3" text-anchor="middle">IMAGEN PROVISIONAL</text>
+</svg>

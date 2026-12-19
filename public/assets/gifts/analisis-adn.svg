@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
+  <title id="title">Análisis de ADN para alergias e intolerancias alimenticias</title>
+  <desc id="description">Ilustración original de un análisis genético con una doble hélice y un kit de laboratorio.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f6efe0"/>
+      <stop offset="1" stop-color="#d5e5dd"/>
+    </linearGradient>
+    <linearGradient id="helix" x1="0" x2="1">
+      <stop offset="0" stop-color="#397a83"/>
+      <stop offset=".5" stop-color="#9a668b"/>
+      <stop offset="1" stop-color="#d0a45f"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#paper)"/>
+  <circle cx="732" cy="153" r="125" fill="#a8c9bf" opacity=".4"/>
+  <path d="M112 98c118 42 118 121 0 163s-118 121 0 163 118 121 0 163m206-489c-118 42-118 121 0 163s118 121 0 163-118 121 0 163 118 121 0 163" fill="none" stroke="url(#helix)" stroke-linecap="round" stroke-width="14"/>
+  <g stroke="#829b91" stroke-width="6">
+    <path d="m143 132 144 0m-165 54 185 0m-185 54 165 0m-165 54 185 0m-185 54 165 0m-165 54 185 0m-165 54 144 0"/>
+  </g>
+  <path d="M575 199h118v211a30 30 0 0 1-30 30h-58a30 30 0 0 1-30-30z" fill="#fbfaf4" stroke="#456e70" stroke-width="8"/>
+  <path d="M575 320h118v90a30 30 0 0 1-30 30h-58a30 30 0 0 1-30-30z" fill="#87c2ba"/>
+  <path d="M558 185h152v32H558z" rx="8" fill="#456e70"/>
+  <path d="M612 245h45m-45 28h45" stroke="#456e70" stroke-linecap="round" stroke-width="8" opacity=".7"/>
+  <text x="626" y="108" fill="#355b61" font-family="sans-serif" font-size="27" font-weight="800" letter-spacing="4" text-anchor="middle">ANÁLISIS ADN</text>
+  <text x="626" y="485" fill="#2f5055" font-family="sans-serif" font-size="20" font-weight="700" letter-spacing="2" text-anchor="middle">ALERGIAS E INTOLERANCIAS</text>
+  <rect x="490" y="514" width="272" height="46" rx="23" fill="#466d6a"/>
+  <text x="626" y="544" fill="#fff8e9" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="middle">CADUCA 29/05/2027</text>
+  <rect x="30" y="28" width="840" height="544" rx="24" fill="none" stroke="#71938a" stroke-opacity=".55" stroke-width="2"/>
+</svg>

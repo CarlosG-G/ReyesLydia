@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
+  <title id="title">Entradas FRONT STAGE para El Barrio y un sombrero</title>
+  <desc id="description">Ilustración original de un escenario flamenco nocturno con sombrero y entradas FRONT STAGE.</desc>
+  <defs>
+    <linearGradient id="night" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#142437"/>
+      <stop offset="1" stop-color="#592d3d"/>
+    </linearGradient>
+    <radialGradient id="spotlight">
+      <stop offset="0" stop-color="#e6bf77" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#e6bf77" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#night)"/>
+  <ellipse cx="450" cy="272" rx="420" ry="260" fill="url(#spotlight)"/>
+  <path d="M120 0 317 356H95zm660 0L583 356h222z" fill="#e8c780" opacity=".15"/>
+  <path d="M0 474c140-53 260-36 388 0s292 42 512-8v134H0z" fill="#101825"/>
+  <g fill="#090f18">
+    <circle cx="96" cy="470" r="35"/><circle cx="166" cy="486" r="40"/>
+    <circle cx="260" cy="470" r="32"/><circle cx="348" cy="488" r="38"/>
+    <circle cx="455" cy="472" r="41"/><circle cx="555" cy="489" r="35"/>
+    <circle cx="650" cy="470" r="40"/><circle cx="756" cy="488" r="36"/>
+    <circle cx="840" cy="468" r="39"/>
+  </g>
+  <path d="M604 179c58-15 110-2 148 24-44 27-98 37-155 19-30-10-42-27-32-37 9-9 22-9 39-6z" fill="#151a22" stroke="#e4bd76" stroke-width="5"/>
+  <path d="M584 215c46 16 111 18 164-1" fill="none" stroke="#e4bd76" stroke-width="6"/>
+  <text x="450" y="175" fill="#f4d18c" font-family="Georgia,serif" font-size="68" font-weight="700" letter-spacing="8" text-anchor="middle">EL BARRIO</text>
+  <text x="450" y="286" fill="#fff5df" font-family="sans-serif" font-size="72" font-weight="900" letter-spacing="5" text-anchor="middle">FRONT STAGE</text>
+  <text x="450" y="335" fill="#f2d89e" font-family="sans-serif" font-size="22" letter-spacing="7" text-anchor="middle">+ SOMBRERO</text>
+  <path d="M243 402v-41m414 41v-41M225 361h452" stroke="#f1d18f" stroke-width="5"/>
+  <circle cx="243" cy="354" r="8" fill="#fff0bd"/><circle cx="450" cy="354" r="8" fill="#fff0bd"/><circle cx="657" cy="354" r="8" fill="#fff0bd"/>
+  <rect x="30" y="28" width="840" height="544" rx="24" fill="none" stroke="#e8c780" stroke-opacity=".52" stroke-width="2"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="polish-sky" x2="0" y2="1">
+      <stop stop-color="#d5d9ef"/>
+      <stop offset="1" stop-color="#e9a98d"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#polish-sky)" d="M0 0h800v520H0z"/>
+  <circle cx="625" cy="116" r="48" fill="#fff0cf"/>
+  <path fill="#655c78" d="M0 355h800v165H0z"/>
+  <g>
+    <path fill="#c96f63" d="M72 235h137v172H72z"/>
+    <path fill="#ecb977" d="M223 188h142v219H223z"/>
+    <path fill="#a85e67" d="M379 222h141v185H379z"/>
+    <path fill="#db9c75" d="M535 171h177v236H535z"/>
+    <path fill="#6c4a59" d="M105 183h72v52h-72zm164-47h52v52h-52zm201 27h57v59h-57zm215-49h39v57h-39z"/>
+    <path fill="#f8ddb0" d="M96 266h25v42H96zm62 0h25v42h-25zm95-24h25v42h-25zm61 0h25v42h-25zm96 18h25v42h-25zm59 0h25v42h-25zm98-31h25v42h-25zm59 0h25v42h-25z"/>
+  </g>
+  <g fill="#fff8e9" font-family="Arial,sans-serif" text-anchor="middle">
+    <text x="400" y="462" font-size="24" letter-spacing="5">IMAGEN PROVISIONAL</text>
+    <text x="400" y="495" font-size="16" letter-spacing="3">POLONIA · 01</text>
+  </g>
+</svg>
