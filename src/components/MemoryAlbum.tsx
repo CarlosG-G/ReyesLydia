@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ArrowDown, Heart, Plus } from 'lucide-react'
+import { ArrowDown, Heart, ImageOff, Plus } from 'lucide-react'
 import type { Memory } from '../content/memories'
 import './MemoryAlbum.css'
 
@@ -10,6 +10,9 @@ interface MemoryAlbumProps {
 
 function MemoryAlbum({ memories: items }: MemoryAlbumProps) {
   const [openMemoryId, setOpenMemoryId] = useState<string | null>(null)
+  const [failedImageIds, setFailedImageIds] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  )
   const prefersReducedMotion = useReducedMotion()
 
   return (
@@ -33,6 +36,7 @@ function MemoryAlbum({ memories: items }: MemoryAlbumProps) {
         <div className="memory-album__track" aria-label="Recuerdos compartidos">
           {items.map((memory, index) => {
             const isOpen = openMemoryId === memory.id
+            const hasImageFailed = failedImageIds.has(memory.id)
 
             return (
               <motion.article
@@ -51,13 +55,29 @@ function MemoryAlbum({ memories: items }: MemoryAlbumProps) {
                   onClick={() => setOpenMemoryId(isOpen ? null : memory.id)}
                 >
                   <span className="memory-card__image-wrap">
-                    <img
-                      className="memory-card__image"
-                      src={memory.imageSrc}
-                      alt={memory.imageAlt}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    {hasImageFailed ? (
+                      <span
+                        className="memory-card__image-fallback"
+                        role="img"
+                        aria-label={`Imagen no disponible: ${memory.title}`}
+                      >
+                        <ImageOff size={25} strokeWidth={1.4} aria-hidden="true" />
+                        <span>Imagen no disponible</span>
+                      </span>
+                    ) : (
+                      <img
+                        className="memory-card__image"
+                        src={memory.imageSrc}
+                        alt={memory.imageAlt}
+                        loading="lazy"
+                        decoding="async"
+                        onError={() =>
+                          setFailedImageIds((failedIds) =>
+                            new Set(failedIds).add(memory.id),
+                          )
+                        }
+                      />
+                    )}
                     <span className="memory-card__count">
                       {String(index + 1).padStart(2, '0')}
                     </span>
