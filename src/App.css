@@ -571,17 +571,28 @@ html {
   position: absolute;
   top: 13%;
   left: 0;
-  width: min(32rem, 95vw);
+  width: min(38rem, 95vw);
   color: #e6ca9a;
   filter: drop-shadow(0 0 0.8rem rgb(230 202 154 / 35%));
   animation: royal-caravan 52s linear infinite;
 }
 
-.winter-magic__caravan svg {
+.winter-magic__caravan img {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
+  animation: royal-bob 1.6s ease-in-out infinite;
+}
+
+@keyframes royal-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.4deg);
+  }
+
+  50% {
+    transform: translateY(-0.45rem) rotate(0.4deg);
+  }
 }
 
 @keyframes snowfall {
@@ -701,6 +712,7 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .winter-magic__flake,
   .winter-magic__caravan,
+  .winter-magic__caravan img,
   .welcome__scroll-link svg,
   .welcome__finale .welcome__button {
     animation: none;

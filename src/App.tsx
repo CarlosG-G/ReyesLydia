@@ -39,38 +39,12 @@ function WinterMagic() {
         ))}
       </div>
       <div className="winter-magic__caravan">
-        <svg viewBox="0 0 480 126" role="presentation">
-          <g transform="translate(4 4)">
-            <path d="M19 76q-12-8-7-17 5 8 11 4" fill="none" stroke="#bb8a67" strokeWidth="3" />
-            <path d="M28 80c12-8 15-23 27-24 13-1 14 17 26 17 11 0 12-18 25-18 13 0 15 18 28 21l8 9c-21 7-44 8-66 6l-37-1z" fill="#bb8a67" />
-            <path d="M126 79c9-11 8-23 5-34-2-7 1-12 6-10 8 3 10 14 9 23l8 3q7 4 2 10l-11-1-4 14" fill="#bb8a67" />
-            <path d="M36 88l-2 23m18-22 4 22m45-21-2 21m17-23 7 22" fill="none" stroke="#bb8a67" strokeLinecap="round" strokeWidth="5" />
-            <path d="M66 54q2-15 17-17 13 2 15 19l11 9-10 12-29-2-11-9z" fill="#8f3442" />
-            <circle cx="82" cy="31" r="8" fill="#e7b994" />
-            <path d="M73 24l2-8 7 5 7-5 3 8z" fill="#e6ca9a" />
-            <path d="M72 44l10 8 10-8" fill="none" stroke="#e6ca9a" strokeWidth="3" />
-          </g>
-          <g transform="translate(156 0)">
-            <path d="M19 76q-12-8-7-17 5 8 11 4" fill="none" stroke="#d0a878" strokeWidth="3" />
-            <path d="M28 80c12-8 15-23 27-24 13-1 14 17 26 17 11 0 12-18 25-18 13 0 15 18 28 21l8 9c-21 7-44 8-66 6l-37-1z" fill="#d0a878" />
-            <path d="M126 79c9-11 8-23 5-34-2-7 1-12 6-10 8 3 10 14 9 23l8 3q7 4 2 10l-11-1-4 14" fill="#d0a878" />
-            <path d="M36 88l-2 23m18-22 4 22m45-21-2 21m17-23 7 22" fill="none" stroke="#d0a878" strokeLinecap="round" strokeWidth="5" />
-            <path d="M66 54q2-15 17-17 13 2 15 19l11 9-10 12-29-2-11-9z" fill="#2f6856" />
-            <circle cx="82" cy="31" r="8" fill="#e7b994" />
-            <path d="M73 24l2-8 7 5 7-5 3 8z" fill="#e6ca9a" />
-            <path d="M72 44l10 8 10-8" fill="none" stroke="#e6ca9a" strokeWidth="3" />
-          </g>
-          <g transform="translate(308 4)">
-            <path d="M19 76q-12-8-7-17 5 8 11 4" fill="none" stroke="#ad805f" strokeWidth="3" />
-            <path d="M28 80c12-8 15-23 27-24 13-1 14 17 26 17 11 0 12-18 25-18 13 0 15 18 28 21l8 9c-21 7-44 8-66 6l-37-1z" fill="#ad805f" />
-            <path d="M126 79c9-11 8-23 5-34-2-7 1-12 6-10 8 3 10 14 9 23l8 3q7 4 2 10l-11-1-4 14" fill="#ad805f" />
-            <path d="M36 88l-2 23m18-22 4 22m45-21-2 21m17-23 7 22" fill="none" stroke="#ad805f" strokeLinecap="round" strokeWidth="5" />
-            <path d="M66 54q2-15 17-17 13 2 15 19l11 9-10 12-29-2-11-9z" fill="#364b75" />
-            <circle cx="82" cy="31" r="8" fill="#e7b994" />
-            <path d="M73 24l2-8 7 5 7-5 3 8z" fill="#e6ca9a" />
-            <path d="M72 44l10 8 10-8" fill="none" stroke="#e6ca9a" strokeWidth="3" />
-          </g>
-        </svg>
+        <img
+          src="/assets/animacion/reyes-magos.png"
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+        />
       </div>
     </div>
   )
