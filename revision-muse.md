@@ -27,8 +27,9 @@
   - `dist/assets/animacion/` 3,1 MB (caravana PNG 1 MB + 3 vídeos de Reyes).
   - `dist/tarjeta/` 548 KB (postal QR PDF+PNG).
   - JS inicial: `index-*.js` 360,86 KB (gzip 118,72 KB), un solo bundle.
-- Web publicada comprobada desde fuera el 2026-12-29 12:24 CET: **no coincidía con
-  `main`** (ver M1).
+- Web en `reyeslydia.pages.dev` comprobada desde fuera el 2026-12-29 12:24 CET: no
+  coincidía con `main`. **Aclarado por Carlos el mismo día: la web aún no está en
+  producción**, así que la diferencia es esperada y no un fallo de despliegue (M1).
 - Fotos decodificadas **sin EXIF/GPS** [Verificado].
 
 ## Resumen ejecutivo
@@ -92,13 +93,15 @@ tapando el hero (no bloquea clics, pero tapa visualmente). Igual los copos de ni
 
 ## 🟠 Severidad media
 
-### M1. El despliegue no coincide con `main` [Hecho externo + Hipótesis]
-El 2026-12-29 12:24 CET la web publicada no mostraba la sección de Reyes bailando
-(en `main` desde las 12:11) y sí mostraba secciones («Nuestra historia», contador de
-días desde el 26-09-2017) que **no existen en este HEAD**. Hipótesis: Cloudflare
-Pages despliega desde otra rama/commit o hay cambios sin commitear en el origen.
-**Acción sugerida:** verificar en Cloudflare rama y commit desplegado; documentar el
-flujo de despliegue en el README (hoy no lo menciona, ni tampoco `assets-src/`).
+### M1. `reyeslydia.pages.dev` no coincide con `main` — aclarado, no es un fallo
+El 2026-12-29 12:24 CET la web servida en ese dominio no mostraba la sección de Reyes
+bailando (en `main` desde las 12:11) y sí secciones («Nuestra historia», contador de
+días) que no existen en este HEAD. **Carlos aclaró el mismo día que la web aún no
+está en producción**, así que no hay discrepancia que investigar: simplemente el
+dominio sirve otra versión previa/de trabajo.
+**Acción sugerida:** cuando se pase a producción, documentar en el README qué rama y
+commit despliega Cloudflare Pages (hoy no lo menciona, ni tampoco `assets-src/`), y
+comprobar entonces que lo servido coincide con `main`.
 
 ### M2. `scripts/decode-assets.mjs` sin validación [Verificado]
 - `Buffer.from(text, 'base64')` ignora caracteres inválidos: un `.b64` corrupto o una
@@ -213,7 +216,7 @@ para assets sin hash. Riesgo bajo en web estática; gratis en Cloudflare Pages.
 ## Orden sugerido de actuación
 
 1. **Antes de entregar el regalo:** A1 (álbum), A3 (provisionales), A4 (salida del
-   fallo), A6 (reduced-motion), M1 (qué despliega Cloudflare).
+   fallo), A6 (reduced-motion), M1 (confirmar despliegue al pasar a producción).
 2. **Privacidad:** A2 (noindex/repo), A5 (spoiler aria), M10 (MP3).
 3. **Robustez:** M2 + M3 (assets y CI), M5, M6.
 4. **Pulido:** M4, M7–M9, M11 y lista baja.
@@ -227,4 +230,4 @@ para assets sin hash. Riesgo bajo en web estática; gratis en Cloudflare Pages.
   (partidos si son grandes) y se decodifican a `public/assets/`.
 - La animación de Reyes bailando es **sin música** por decisión de Carlos.
 - Antes de tocar nada, confirma con Carlos los puntos A1, A2 y M1: implican
-  decisiones suyas (qué se ve, qué es público, qué despliega Cloudflare).
+  decisiones suyas (qué se ve, qué es público).
