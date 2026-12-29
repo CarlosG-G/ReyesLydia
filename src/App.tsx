@@ -12,6 +12,7 @@ import {
 } from './components/ChristmasMagic'
 import { playChime, readStoredList, writeStoredList } from './lib/christmasEffects'
 import GiftSelection from './components/GiftSelection'
+import ReyesBailando from './components/ReyesBailando'
 import TravelQuiz from './components/TravelQuiz'
 import { hiddenStarIds, type HiddenStarId } from './content/christmas'
 import './App.css'
@@ -276,6 +277,8 @@ function App() {
             </section>
 
             <HiddenStarsProgress found={foundStars.length} total={hiddenStarIds.length} />
+
+            <ReyesBailando />
 
             <section
               className="welcome__finale"
