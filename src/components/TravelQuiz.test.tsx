@@ -8,7 +8,7 @@ describe('TravelQuiz', () => {
     vi.useRealTimers()
   })
 
-  it('reveals three destinations with three local placeholder images each for answer 3', async () => {
+  it('reveals three destinations with their photos for answer 3', async () => {
     const user = userEvent.setup()
     render(<TravelQuiz onExit={vi.fn()} onRedeem={vi.fn()} />)
 
@@ -28,12 +28,12 @@ describe('TravelQuiz', () => {
     }
 
     const images = screen.getAllByRole('img')
-    expect(images).toHaveLength(9)
+    expect(images).toHaveLength(5)
     expect(images.every((image) => image.getAttribute('src')?.startsWith('/assets/trips/'))).toBe(true)
     expect(screen.getByRole('button', { name: 'Siguiente pregunta' })).toBeInTheDocument()
   })
 
-  it('continues through the next questions and reveals the Big Ben memory', async () => {
+  it('continues through the next questions and reveals the Airesur memory', async () => {
     const user = userEvent.setup()
     const onRedeem = vi.fn()
     render(<TravelQuiz onExit={vi.fn()} onRedeem={onRedeem} />)
@@ -52,11 +52,11 @@ describe('TravelQuiz', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: 'Este año, ¿dónde hemos visto una réplica del Big Ben? (en persona)',
+        name: '¿Dónde vimos esto?',
       }),
     ).toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Ninguna' }))
+    await user.click(screen.getByRole('button', { name: 'Canarias' }))
     const failureScreen = screen.getByRole('alertdialog')
     expect(screen.getByRole('heading', { name: '¡Has fallado esta vez!' })).toBeInTheDocument()
 
@@ -66,32 +66,30 @@ describe('TravelQuiz', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: 'Este año, ¿dónde hemos visto una réplica del Big Ben? (en persona)',
+        name: '¿Dónde vimos esto?',
       }),
     ).toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Canarias' }))
+    await user.click(screen.getByRole('button', { name: 'Sevilla' }))
     expect(
-      screen.getByRole('heading', { name: '¡La réplica estaba en Canarias!' }),
+      screen.getByRole('heading', { name: '¡Era en Sevilla!' }),
     ).toBeInTheDocument()
     expect(
       screen.getByRole('img', {
-        name: 'Ilustración provisional de una réplica del Big Ben en Canarias',
+        name: 'Una ballena y unos delfines gigantes colgando del techo de Airesur, en Sevilla',
       }),
-    ).toHaveAttribute('src', '/assets/trips/big-ben-canarias.svg')
+    ).toHaveAttribute('src', '/assets/trips/sevilla-airesur.jpg')
 
-    await user.click(screen.getByRole('button', { name: 'Ver vídeo de los buggies' }))
-    expect(screen.getByRole('status')).toHaveTextContent('Vídeo pendiente de añadir')
     await user.click(screen.getByRole('button', { name: 'Siguiente pregunta' }))
 
     expect(
-      screen.getByRole('heading', { name: 'Esta foto, ¿dónde crees que me la hice?' }),
+      screen.getByRole('heading', { name: '¿Dónde ibas con esa cara de dormida?' }),
     ).toBeInTheDocument()
     expect(
       screen.getByRole('img', {
-        name: 'Imagen provisional de un tren durante nuestro viaje a Praga',
+        name: 'Lidia con cara de dormida sentada en un tren',
       }),
-    ).toHaveAttribute('src', '/assets/trips/praga-tren.svg')
+    ).toHaveAttribute('src', '/assets/trips/praga-tren.jpg')
 
     await user.click(screen.getByRole('button', { name: 'Polonia' }))
     const finalFailureScreen = screen.getByRole('alertdialog')
@@ -101,7 +99,7 @@ describe('TravelQuiz', () => {
     }
 
     expect(
-      screen.getByRole('heading', { name: 'Esta foto, ¿dónde crees que me la hice?' }),
+      screen.getByRole('heading', { name: '¿Dónde ibas con esa cara de dormida?' }),
     ).toBeInTheDocument()
     await user.click(
       screen.getByRole('button', { name: 'Ninguna de las anteriores' }),

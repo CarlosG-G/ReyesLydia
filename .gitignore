@@ -25,3 +25,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Fotos generadas desde assets-src/ (base64)
+public/assets/recuerdos/
+public/assets/trips/*.jpg
+public/assets/trips/*.mp4

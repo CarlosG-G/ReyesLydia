@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
-import { ArrowLeft, ArrowRight, Plane, Play, RotateCcw, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Plane, RotateCcw, Sparkles } from 'lucide-react'
 import { airTrips } from '../content/trips'
 import './TravelQuiz.css'
 
 const ANSWER_CHOICES = [3, 4, 2]
 const SECOND_ANSWER_CHOICES = ['Canarias', 'Marruecos', 'Polonia']
-const BIG_BEN_ANSWER_CHOICES = ['Polonia', 'Marruecos', 'Canarias', 'Ninguna']
+const AIRESUR_ANSWER_CHOICES = ['Canarias', 'Sevilla', 'Marruecos', 'Polonia']
 const PRAGUE_ANSWER_CHOICES = [
   'Polonia',
   'Marruecos',
@@ -37,7 +37,7 @@ type QuizStage =
   | 'question'
   | 'trips'
   | 'destination'
-  | 'big-ben'
+  | 'airesur'
   | 'prize'
   | 'failure'
 
@@ -50,7 +50,6 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
   const [stage, setStage] = useState<QuizStage>('question')
   const [questionIndex, setQuestionIndex] = useState(0)
   const [retryTapCount, setRetryTapCount] = useState(0)
-  const [videoPlaceholderVisible, setVideoPlaceholderVisible] = useState(false)
   const failureScreenRef = useRef<HTMLElement>(null)
   const retryTapCountRef = useRef(0)
   const retryTimerRef = useRef<number | null>(null)
@@ -60,7 +59,7 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
       : questionIndex === 1
         ? SECOND_ANSWER_CHOICES
         : questionIndex === 2
-          ? BIG_BEN_ANSWER_CHOICES
+          ? AIRESUR_ANSWER_CHOICES
           : PRAGUE_ANSWER_CHOICES
 
   useEffect(() => {
@@ -122,9 +121,11 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
     const correctAnswer =
       questionIndex === 0
         ? 3
-        : questionIndex < 3
+        : questionIndex === 1
           ? 'Canarias'
-          : 'Ninguna de las anteriores'
+          : questionIndex === 2
+            ? 'Sevilla'
+            : 'Ninguna de las anteriores'
 
     if (answer === correctAnswer) {
       setStage(
@@ -133,7 +134,7 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
           : questionIndex === 1
             ? 'destination'
             : questionIndex === 2
-              ? 'big-ben'
+              ? 'airesur'
               : 'prize',
       )
       return
@@ -151,7 +152,6 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
 
   const handleRestart = () => {
     setQuestionIndex(0)
-    setVideoPlaceholderVisible(false)
     setStage('question')
   }
 
@@ -232,13 +232,20 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
                 <Plane size={24} strokeWidth={1.5} />
               </span>
               <p className="travel-quiz__eyebrow">PON A PRUEBA TU MEMORIA</p>
+              {questionIndex === 2 && (
+                <figure className="travel-quiz__question-photo">
+                  <img
+                    src="/assets/trips/sevilla-airesur.jpg"
+                    alt="Una ballena y unos delfines gigantes colgando del techo de un centro comercial"
+                  />
+                </figure>
+              )}
               {questionIndex === 3 && (
                 <figure className="travel-quiz__question-photo">
                   <img
-                    src="/assets/trips/praga-tren.svg"
-                    alt="Imagen provisional de un tren durante nuestro viaje a Praga"
+                    src="/assets/trips/praga-tren.jpg"
+                    alt="Lidia con cara de dormida sentada en un tren"
                   />
-                  <figcaption>Imagen provisional: falta añadir la foto real.</figcaption>
                 </figure>
               )}
               <h1 id="travel-quiz-title">
@@ -247,8 +254,8 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
                   : questionIndex === 1
                     ? '¿Cuál fue el segundo destino de nuestros viajes de 2026?'
                     : questionIndex === 2
-                      ? 'Este año, ¿dónde hemos visto una réplica del Big Ben? (en persona)'
-                      : 'Esta foto, ¿dónde crees que me la hice?'}
+                      ? '¿Dónde vimos esto?'
+                      : '¿Dónde ibas con esa cara de dormida?'}
               </h1>
               <p className="travel-quiz__hint">
                 {questionIndex === 0
@@ -256,8 +263,8 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
                   : questionIndex === 1
                     ? 'Marruecos fue el primero y Polonia el último. ¿Cuál quedó entre ambos?'
                     : questionIndex === 2
-                      ? 'Elige el lugar donde la vimos en persona.'
-                      : 'Elige dónde crees que se hizo la foto del tren.'}
+                      ? 'Una ballena y unos delfines colgando del techo. ¿Te suena?'
+                      : 'Elige dónde crees que ibas en ese tren.'}
               </p>
               <div
                 className={`travel-quiz__answers${questionIndex === 3 ? ' travel-quiz__answers--final' : ''}`}
@@ -297,8 +304,8 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
                     Tres viajes, tres recuerdos por descubrir.
                   </h1>
                   <p className="travel-quiz__hint">
-                    Hemos volado a Marruecos, Canarias y Polonia. Estas ilustraciones
-                    son provisionales: pronto podremos cambiarlas por nuestras fotos.
+                    Hemos volado a Marruecos, Canarias y Polonia. Y sí, hay fotos
+                    de los tres.
                   </p>
                   <div className="travel-quiz__trips">
                     {airTrips.map((trip, tripIndex) => (
@@ -317,7 +324,7 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
                           {trip.photos.map((photo) => (
                             <figure className="travel-quiz__photo" key={photo.src}>
                               <img src={photo.src} alt={photo.alt} loading="lazy" />
-                              <figcaption>Imagen de prueba</figcaption>
+                              <figcaption>{trip.name}</figcaption>
                             </figure>
                           ))}
                         </div>
@@ -343,6 +350,17 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
                   <p className="travel-quiz__hint">
                     Canarias fue la parada entre Marruecos y Polonia.
                   </p>
+                  <article className="travel-quiz__memory-card">
+                    <figure>
+                      <video
+                        src="/assets/trips/lidia-canarias.mp4"
+                        controls
+                        playsInline
+                        aria-label="Vídeo de Lidia haciendo el tonto en Canarias"
+                      />
+                      <figcaption>Haciendo el tonto en Canarias.</figcaption>
+                    </figure>
+                  </article>
                   <button
                     className="travel-quiz__restart"
                     type="button"
@@ -352,44 +370,30 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
                     <ArrowRight size={16} aria-hidden="true" />
                   </button>
                 </>
-              ) : stage === 'big-ben' ? (
+              ) : stage === 'airesur' ? (
                 <>
                   <span className="travel-quiz__icon" aria-hidden="true">
                     <Sparkles size={24} strokeWidth={1.5} />
                   </span>
                   <p className="travel-quiz__eyebrow">¡RESPUESTA CORRECTA!</p>
-                  <h1 id="travel-quiz-title">¡La réplica estaba en Canarias!</h1>
+                  <h1 id="travel-quiz-title">¡Era en Sevilla!</h1>
                   <p className="travel-quiz__hint">
-                    Fue cerca de un casino, en lo que entonces era un centro comercial,
-                    justo antes de hacer la actividad de los buggies.
+                    La ballena y los delfines colgando del techo eran de Airesur.
                   </p>
                   <article className="travel-quiz__memory-card">
                     <figure>
                       <img
-                        src="/assets/trips/big-ben-canarias.svg"
-                        alt="Ilustración provisional de una réplica del Big Ben en Canarias"
+                        src="/assets/trips/sevilla-airesur.jpg"
+                        alt="Una ballena y unos delfines gigantes colgando del techo de Airesur, en Sevilla"
                       />
-                      <figcaption>Imagen provisional: falta añadir la foto real.</figcaption>
+                      <figcaption>Airesur, Sevilla.</figcaption>
                     </figure>
                     <div className="travel-quiz__memory-copy">
-                      <p className="travel-quiz__eyebrow">LUGAR EXACTO PENDIENTE</p>
-                      <h2>Cerca del casino, en el antiguo centro comercial</h2>
-                      <p>La vimos justo antes de hacer los buggies.</p>
+                      <p className="travel-quiz__eyebrow">AIRESUR</p>
+                      <h2>En Sevilla, no en Canarias</h2>
+                      <p>La ballena nos delató.</p>
                     </div>
                   </article>
-                  <button
-                    className="travel-quiz__restart"
-                    type="button"
-                    onClick={() => setVideoPlaceholderVisible(true)}
-                  >
-                    <Play size={16} aria-hidden="true" />
-                    <span>Ver vídeo de los buggies</span>
-                  </button>
-                  {videoPlaceholderVisible && (
-                    <p className="travel-quiz__video-placeholder" role="status">
-                      Vídeo pendiente de añadir. Cuando compartas el archivo, lo conecto aquí.
-                    </p>
-                  )}
                   <button
                     className="travel-quiz__restart"
                     type="button"

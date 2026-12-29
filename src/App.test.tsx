@@ -43,8 +43,7 @@ describe('App quiz flow', () => {
     await user.click(screen.getByRole('button', { name: 'Siguiente pregunta' }))
     await user.click(screen.getByRole('button', { name: 'Canarias' }))
     await user.click(screen.getByRole('button', { name: 'Siguiente pregunta' }))
-    await user.click(screen.getByRole('button', { name: 'Canarias' }))
-    await user.click(screen.getByRole('button', { name: 'Ver vídeo de los buggies' }))
+    await user.click(screen.getByRole('button', { name: 'Sevilla' }))
     await user.click(screen.getByRole('button', { name: 'Siguiente pregunta' }))
     await user.click(
       screen.getByRole('button', { name: 'Ninguna de las anteriores' }),

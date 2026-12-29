@@ -15,16 +15,8 @@ export const airTrips: readonly AirTrip[] = [
     name: 'Marruecos',
     photos: [
       {
-        src: '/assets/trips/marruecos-01.svg',
-        alt: 'Ilustración de prueba 1 para el viaje a Marruecos',
-      },
-      {
-        src: '/assets/trips/marruecos-02.svg',
-        alt: 'Ilustración de prueba 2 para el viaje a Marruecos',
-      },
-      {
-        src: '/assets/trips/marruecos-03.svg',
-        alt: 'Ilustración de prueba 3 para el viaje a Marruecos',
+        src: '/assets/trips/marruecos-01.jpg',
+        alt: 'Carlos y Lidia con túnicas tomando el té en Marruecos',
       },
     ],
   },
@@ -33,16 +25,16 @@ export const airTrips: readonly AirTrip[] = [
     name: 'Canarias',
     photos: [
       {
-        src: '/assets/trips/canarias-01.svg',
-        alt: 'Ilustración de prueba 1 para el viaje a Canarias',
+        src: '/assets/trips/canarias-01.jpg',
+        alt: 'Carlos y Lidia frente a las letras de Las Palmas de Gran Canaria',
       },
       {
-        src: '/assets/trips/canarias-02.svg',
-        alt: 'Ilustración de prueba 2 para el viaje a Canarias',
+        src: '/assets/trips/buggies-canarias.jpg',
+        alt: 'Carlos y Lidia montados en un buggy en Canarias',
       },
       {
-        src: '/assets/trips/canarias-03.svg',
-        alt: 'Ilustración de prueba 3 para el viaje a Canarias',
+        src: '/assets/trips/buggies-canarias-02.jpg',
+        alt: 'Carlos y Lidia junto a la fila de buggies en Canarias',
       },
     ],
   },
@@ -51,16 +43,8 @@ export const airTrips: readonly AirTrip[] = [
     name: 'Polonia',
     photos: [
       {
-        src: '/assets/trips/polonia-01.svg',
-        alt: 'Ilustración de prueba 1 para el viaje a Polonia',
-      },
-      {
-        src: '/assets/trips/polonia-02.svg',
-        alt: 'Ilustración de prueba 2 para el viaje a Polonia',
-      },
-      {
-        src: '/assets/trips/polonia-03.svg',
-        alt: 'Ilustración de prueba 3 para el viaje a Polonia',
+        src: '/assets/trips/polonia-01.jpg',
+        alt: 'Carlos y Lidia con nieve frente a un castillo en Polonia',
       },
     ],
   },
