@@ -37,14 +37,13 @@ describe('MemoryAlbum', () => {
     const toggle = screen.getByRole('button', {
       name: `Descubrir detalle: ${memory.title}`,
     })
-    const image = screen.getByRole('img', { name: memory.imageAlt })
+    expect(screen.getByRole('img', { name: memory.imageAlt })).toBeInTheDocument()
 
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     expect(container.querySelector('time')).toHaveAttribute(
       'datetime',
       memory.dateTime,
     )
-    expect(image).toHaveAttribute('loading', 'lazy')
 
     await user.tab()
     expect(toggle).toHaveFocus()

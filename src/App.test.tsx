@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import App from './App'
 
 describe('App quiz flow', () => {
@@ -11,24 +11,139 @@ describe('App quiz flow', () => {
       screen.getByRole('heading', { name: 'Pequeños momentos, mucha magia' }),
     ).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { name: 'Que esta noche se quede contigo' }),
+      screen.getByRole('heading', { name: 'Qué bonito todo lo que nos queda por vivir' }),
     ).toBeInTheDocument()
     expect(
       screen.getByRole('button', { name: 'Empezar el quiz' }).closest('section'),
     ).toHaveAttribute('id', 'welcome-finale')
   })
 
-  it('opens the travel quiz from the welcome screen', async () => {
+  it('launches a screen-wide show for either name without stacking shows', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const carles = screen.getByRole('button', { name: 'Carles' })
+    const lydia = screen.getByRole('button', { name: 'Lydia' })
+    expect(carles.closest('header')).toContainElement(lydia)
+    expect(document.querySelector('.magic-cursor__show')).not.toBeInTheDocument()
+
+    await user.hover(carles)
+    const show = document.querySelector('.magic-cursor__show')
+    expect(show?.querySelectorAll('.magic-cursor__burst').length).toBeGreaterThan(1)
+    lydia.focus()
+    await user.keyboard('{Enter}')
+    expect(show).not.toBeInTheDocument()
+    expect(document.querySelectorAll('.magic-cursor__show')).toHaveLength(1)
+  })
+
+  it('likes the header heart and shows a temporary love message', () => {
+    vi.useFakeTimers()
+    try {
+      render(<App />)
+      const like = screen.getByRole('button', { name: 'Me gusta' })
+      expect(like).toHaveAttribute('aria-pressed', 'false')
+
+      fireEvent.click(like)
+      expect(like).toHaveAttribute('aria-pressed', 'true')
+      expect(document.querySelector('[data-love-burst]')).toHaveTextContent('Te quiero')
+
+      act(() => vi.advanceTimersByTime(6500))
+      expect(document.querySelector('[data-love-burst]')).not.toBeInTheDocument()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('lets only the clicked king get off his camel to dance, then rejoin the caravan', () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined)
+    const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
+    try {
+      render(<App />)
+      const gaspar = document.querySelector<HTMLElement>('[data-king="gaspar"]')!
+      const melchor = document.querySelector<HTMLElement>('[data-king="melchor"]')!
+
+      fireEvent.click(gaspar)
+      expect(gaspar).toHaveAttribute('data-dancing')
+      expect(play).toHaveBeenCalledTimes(1)
+
+      fireEvent.click(melchor)
+      expect(document.querySelectorAll('[data-dancing]')).toHaveLength(1)
+
+      fireEvent(gaspar.querySelector('video')!, new Event('ended'))
+      expect(gaspar).not.toHaveAttribute('data-dancing')
+    } finally {
+      play.mockRestore()
+      pause.mockRestore()
+    }
+  })
+
+  it('uses only local sparks for clickable controls and ignores static text', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.hover(screen.getByText('NUESTRO PEQUEÑO UNIVERSO'))
+    expect(document.querySelector('.magic-cursor__burst')).not.toBeInTheDocument()
+
+    const sound = screen.getByRole('button', { name: 'Sonido activado' })
+    await user.hover(sound)
+    expect(document.querySelectorAll('.magic-cursor__burst')).toHaveLength(1)
+    fireEvent(sound, new PointerEvent('click', { bubbles: true, pointerType: 'touch' }))
+    expect(document.querySelectorAll('.magic-cursor__burst')).toHaveLength(2)
+    expect(document.querySelector('.magic-cursor__show')).not.toBeInTheDocument()
+    expect(sound).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('enables audio by default and keeps the music player mounted during the quiz', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    expect(screen.getByRole('button', { name: 'Sonido activado' })).toHaveAttribute('aria-pressed', 'true')
+    const player = screen.getByLabelText('Palillos y Panderos, música navideña')
+    expect(player).toBeInstanceOf(HTMLAudioElement)
+    expect(player).toHaveAttribute('autoplay')
+    expect(player).toHaveAttribute('preload', 'auto')
+    expect(screen.getByRole('button', { name: 'Reproducir villancico' })).toBeEnabled()
+
+    await user.click(screen.getByRole('button', { name: 'Empezar el quiz' }))
+    await screen.findByRole('heading', { name: '¿Cuántos viajes hemos hecho en avión durante 2026?' })
+    expect(screen.getByLabelText('Palillos y Panderos, música navideña')).toBe(player)
+
+    fireEvent.error(player)
+    expect(screen.getByRole('status')).toHaveTextContent('No se pudo cargar el villancico')
+  })
+
+  it('mutes the music with the global sound button without changing its volume', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const audio = document.querySelector('audio')
+    if (!audio) throw new Error('Expected the music player')
+    expect(audio.volume).toBe(0.3)
+    expect(screen.getByRole('slider', { name: 'Volumen' })).toHaveValue('30')
+    fireEvent.change(screen.getByRole('slider', { name: 'Volumen' }), { target: { value: '35' } })
+    expect(audio.volume).toBe(0.35)
+
+    await user.click(screen.getByRole('button', { name: 'Sonido activado' }))
+    expect(audio.muted).toBe(true)
+    await user.click(screen.getByRole('button', { name: 'Activar sonido' }))
+    expect(audio.muted).toBe(false)
+    expect(audio.volume).toBe(0.35)
+  })
+
+  it('moves focus into the quiz and restores it on return to the welcome screen', async () => {
     const user = userEvent.setup()
     render(<App />)
 
     await user.click(screen.getByRole('button', { name: 'Empezar el quiz' }))
 
-    expect(
-      await screen.findByRole('heading', {
-        name: '¿Cuántos viajes hemos hecho en avión durante 2026?',
-      }),
-    ).toBeInTheDocument()
+    const quizHeading = await screen.findByRole('heading', {
+      name: '¿Cuántos viajes hemos hecho en avión durante 2026?',
+    })
+    await waitFor(() => expect(quizHeading).toHaveFocus())
+
+    await user.click(screen.getByRole('button', { name: 'Volver al inicio' }))
+    const welcomeHeading = await screen.findByRole('heading', { name: /Los Reyes han preparado/ })
+    await waitFor(() => expect(welcomeHeading).toHaveFocus())
   })
 
   it('opens the gift selection page after the final correct answer', async () => {
@@ -45,14 +160,11 @@ describe('App quiz flow', () => {
     await user.click(screen.getByRole('button', { name: 'Siguiente pregunta' }))
     await user.click(screen.getByRole('button', { name: 'Sevilla' }))
     await user.click(screen.getByRole('button', { name: 'Siguiente pregunta' }))
-    await user.click(
-      screen.getByRole('button', { name: 'Ninguna de las anteriores' }),
-    )
+    await user.click(screen.getByRole('button', { name: 'Poznań' }))
     await user.click(screen.getByRole('button', { name: 'Click para canjear premio' }))
 
-    expect(
-      await screen.findByRole('heading', { name: 'Tus regalos de Navidad' }),
-    ).toBeInTheDocument()
-    expect(screen.getAllByRole('article')).toHaveLength(4)
+    const giftHeading = await screen.findByRole('heading', { name: 'Tus regalos de Navidad' })
+    await waitFor(() => expect(giftHeading).toHaveFocus())
+    expect(screen.getByText('0 de 5 regalos descubiertos')).toBeInTheDocument()
   })
 })

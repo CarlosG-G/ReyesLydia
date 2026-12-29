@@ -1,16 +1,8 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 import { ArrowLeft, Gift, Sparkles } from 'lucide-react'
+import { gifts, type GiftItem } from '../content/gifts'
 import './GiftSelection.css'
-
-interface GiftItem {
-  id: string
-  title: string
-  description: string
-  image: string
-  paperColor: string
-  ribbonColor: string
-}
 
 interface GiftSelectionProps {
   onBack: () => void
@@ -23,63 +15,28 @@ interface Point {
 
 const SCRATCH_WIDTH = 480
 const SCRATCH_HEIGHT = 320
-const GRID_COLUMNS = 20
-const GRID_ROWS = 12
-const SCRATCH_RADIUS = 44
-const SCRATCH_THRESHOLD = 0.5
+const GRID_COLUMNS = 60
+const GRID_ROWS = 40
+const SCRATCH_RADIUS = 41
+const SCRATCH_THRESHOLD = 80
 
-const gifts: GiftItem[] = [
-  {
-    id: 'spa-capilar',
-    title: 'Spa capilar',
-    description:
-      'Una sesión de spa capilar con masaje craneal, chorritos de agua y mucha relajación.',
-    image: '/assets/gifts/spa-capilar.svg',
-    paperColor: '#a8324b',
-    ribbonColor: '#f0d7a2',
-  },
-  {
-    id: 'el-barrio',
-    title: 'El Barrio + sombrero',
-    description: 'Entradas FRONT STAGE para El Barrio y un sombrero.',
-    image: '/assets/gifts/el-barrio-front-stage.svg',
-    paperColor: '#1e3348',
-    ribbonColor: '#e5c27b',
-  },
-  {
-    id: 'analisis-adn',
-    title: 'Análisis de ADN',
-    description:
-      'Análisis de ADN para alergias e intolerancias alimenticias. Caduca el 29/05/2027.',
-    image: '/assets/gifts/analisis-adn.svg',
-    paperColor: '#496e70',
-    ribbonColor: '#e8d6a8',
-  },
-  {
-    id: 'antonito-molina',
-    title: 'Antoñito Molina',
-    description: 'Entradas FRONT STAGE para Antoñito Molina.',
-    image: '/assets/gifts/antonito-molina-front-stage.svg',
-    paperColor: '#69414e',
-    ribbonColor: '#f2d89d',
-  },
-]
 
 function GiftScratchCard({
   gift,
+  position,
   onOpen,
 }: {
   gift: GiftItem
+  position: number
   onOpen: (giftId: string) => void
 }) {
   const [scratchPath, setScratchPath] = useState('')
   const [progress, setProgress] = useState(0)
   const [isRevealed, setIsRevealed] = useState(false)
   const pathRef = useRef('')
-  const previousPointRef = useRef<Point | null>(null)
+  const activeScratchRef = useRef<{ pointerId: number; point: Point } | null>(null)
   const scratchedCellsRef = useRef(new Set<number>())
   const openedRef = useRef(false)
-  const manualScratchCountRef = useRef(0)
 
   const getPoint = (event: PointerEvent<SVGSVGElement>): Point => {
     const bounds = event.currentTarget.getBoundingClientRect()
@@ -94,28 +51,27 @@ function GiftScratchCard({
     const cellHeight = SCRATCH_HEIGHT / GRID_ROWS
     const distance = Math.hypot(end.x - start.x, end.y - start.y)
     const steps = Math.max(1, Math.ceil(distance / (cellWidth / 2)))
-    const coverageRadius = SCRATCH_RADIUS + Math.hypot(cellWidth, cellHeight) / 2
 
     for (let step = 0; step <= steps; step += 1) {
       const ratio = step / steps
       const x = start.x + (end.x - start.x) * ratio
       const y = start.y + (end.y - start.y) * ratio
-      const minColumn = Math.max(0, Math.floor((x - coverageRadius) / cellWidth))
+      const minColumn = Math.max(0, Math.floor((x - SCRATCH_RADIUS) / cellWidth))
       const maxColumn = Math.min(
         GRID_COLUMNS - 1,
-        Math.floor((x + coverageRadius) / cellWidth),
+        Math.floor((x + SCRATCH_RADIUS) / cellWidth),
       )
-      const minRow = Math.max(0, Math.floor((y - coverageRadius) / cellHeight))
+      const minRow = Math.max(0, Math.floor((y - SCRATCH_RADIUS) / cellHeight))
       const maxRow = Math.min(
         GRID_ROWS - 1,
-        Math.floor((y + coverageRadius) / cellHeight),
+        Math.floor((y + SCRATCH_RADIUS) / cellHeight),
       )
 
       for (let row = minRow; row <= maxRow; row += 1) {
         for (let column = minColumn; column <= maxColumn; column += 1) {
           const centerX = (column + 0.5) * cellWidth
           const centerY = (row + 0.5) * cellHeight
-          if (Math.hypot(centerX - x, centerY - y) <= coverageRadius) {
+          if (Math.hypot(centerX - x, centerY - y) <= SCRATCH_RADIUS) {
             scratchedCellsRef.current.add(row * GRID_COLUMNS + column)
           }
         }
@@ -123,7 +79,7 @@ function GiftScratchCard({
     }
 
     const nextProgress =
-      scratchedCellsRef.current.size / (GRID_COLUMNS * GRID_ROWS)
+      (100 * scratchedCellsRef.current.size) / (GRID_COLUMNS * GRID_ROWS)
     setProgress(nextProgress)
 
     if (nextProgress >= SCRATCH_THRESHOLD && !openedRef.current) {
@@ -141,47 +97,40 @@ function GiftScratchCard({
   }
 
   const handlePointerDown = (event: PointerEvent<SVGSVGElement>) => {
-    if (openedRef.current) {
+    if (event.button !== 0 || activeScratchRef.current || openedRef.current) {
       return
     }
 
     event.preventDefault()
     event.currentTarget.setPointerCapture(event.pointerId)
-    const point = getPoint(event)
-    previousPointRef.current = point
-    appendScratch(point, point)
+    activeScratchRef.current = { pointerId: event.pointerId, point: getPoint(event) }
   }
 
   const handlePointerMove = (event: PointerEvent<SVGSVGElement>) => {
-    const previousPoint = previousPointRef.current
-    if (!previousPoint || openedRef.current) {
+    const activeScratch = activeScratchRef.current
+    if (!activeScratch || activeScratch.pointerId !== event.pointerId || openedRef.current) {
+      return
+    }
+
+    const point = getPoint(event)
+    if (activeScratch.point.x === point.x && activeScratch.point.y === point.y) {
       return
     }
 
     event.preventDefault()
-    const point = getPoint(event)
-    appendScratch(previousPoint, point)
-    previousPointRef.current = point
+    appendScratch(activeScratch.point, point)
+    activeScratch.point = point
   }
 
-  const stopScratching = () => {
-    previousPointRef.current = null
-  }
-
-  const handleAccessibleScratch = () => {
-    if (openedRef.current) {
-      return
+  const stopScratching = (event: PointerEvent<SVGSVGElement>) => {
+    if (activeScratchRef.current?.pointerId === event.pointerId) {
+      activeScratchRef.current = null
     }
-
-    const index = manualScratchCountRef.current
-    manualScratchCountRef.current += 1
-    const y = 42 + (index % 5) * 58
-    appendScratch({ x: 30, y }, { x: SCRATCH_WIDTH - 30, y })
   }
 
   const maskId = `${gift.id}-scratch-mask`
   const patternId = `${gift.id}-paper-pattern`
-  const revealedPercent = Math.min(100, Math.round(progress * 100))
+  const revealedPercent = Math.floor(progress)
 
   return (
     <article className={`gift-card${isRevealed ? ' gift-card--revealed' : ''}`}>
@@ -234,7 +183,7 @@ function GiftScratchCard({
                   d={scratchPath}
                   fill="none"
                   stroke="black"
-                  strokeWidth="82"
+                  strokeWidth={SCRATCH_RADIUS * 2}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
@@ -294,7 +243,7 @@ function GiftScratchCard({
             <div
               className="gift-card__progress"
               role="progressbar"
-              aria-label={`Papel retirado del regalo ${gift.title}`}
+              aria-label={`Papel retirado del regalo ${position}`}
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={revealedPercent}
@@ -304,13 +253,6 @@ function GiftScratchCard({
             <p className="gift-card__instruction">
               Rasca el papel: {revealedPercent}% descubierto
             </p>
-            <button
-              className="gift-card__keyboard-scratch"
-              type="button"
-              onClick={handleAccessibleScratch}
-            >
-              Rascar envoltorio
-            </button>
           </>
         )}
       </div>
@@ -320,6 +262,11 @@ function GiftScratchCard({
 
 function GiftSelection({ onBack }: GiftSelectionProps) {
   const [openedGiftIds, setOpenedGiftIds] = useState<string[]>([])
+  const headingRef = useRef<HTMLHeadingElement>(null)
+
+  useEffect(() => {
+    headingRef.current?.focus()
+  }, [])
 
   const handleGiftOpen = (giftId: string) => {
     setOpenedGiftIds((current) =>
@@ -343,10 +290,10 @@ function GiftSelection({ onBack }: GiftSelectionProps) {
           <Gift size={15} aria-hidden="true" />
           SORPRESAS PARA TI
         </p>
-        <h1 id="gift-selection-title">Tus regalos de Navidad</h1>
+        <h1 id="gift-selection-title" ref={headingRef} tabIndex={-1}>Tus regalos de Navidad</h1>
         <p>
-          Elige todos los regalos que quieras. Pasa el dedo por la pantalla o rasca
-          con el ratón para quitar el papel.
+          Mantén pulsado y arrastra el ratón, o desliza el dedo por el envoltorio.
+          Retira al menos el {SCRATCH_THRESHOLD}% del papel para abrir cada regalo.
         </p>
       </header>
       {openedGiftIds.length === gifts.length && (
@@ -355,10 +302,11 @@ function GiftSelection({ onBack }: GiftSelectionProps) {
         </p>
       )}
       <div className="gift-selection__grid">
-        {gifts.map((gift) => (
+        {gifts.map((gift, index) => (
           <GiftScratchCard
             key={gift.id}
             gift={gift}
+            position={index + 1}
             onOpen={handleGiftOpen}
           />
         ))}

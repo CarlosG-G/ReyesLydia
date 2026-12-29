@@ -20,15 +20,19 @@ describe('TravelQuiz', () => {
       screen.getByRole('heading', { name: 'Tres viajes, tres recuerdos por descubrir.' }),
     ).toBeInTheDocument()
     expect(screen.getAllByRole('article')).toHaveLength(3)
+    expect(
+      screen.getAllByRole('article').map((article) => article.getAttribute('data-destination')),
+    ).toEqual(['marruecos', 'canarias', 'polonia'])
 
     for (const destination of ['Marruecos', 'Canarias', 'Polonia']) {
+      expect(screen.getByRole('article', { name: destination })).toBeInTheDocument()
       expect(
-        screen.getByRole('heading', { name: destination, level: 2 }),
-      ).toBeInTheDocument()
+        screen.queryByRole('heading', { name: destination, level: 2 }),
+      ).not.toBeInTheDocument()
     }
 
     const images = screen.getAllByRole('img')
-    expect(images).toHaveLength(5)
+    expect(images).toHaveLength(3)
     expect(images.every((image) => image.getAttribute('src')?.startsWith('/assets/trips/'))).toBe(true)
     expect(screen.getByRole('button', { name: 'Siguiente pregunta' })).toBeInTheDocument()
   })
@@ -91,7 +95,7 @@ describe('TravelQuiz', () => {
       }),
     ).toHaveAttribute('src', '/assets/trips/praga-tren.jpg')
 
-    await user.click(screen.getByRole('button', { name: 'Polonia' }))
+    await user.click(screen.getByRole('button', { name: 'Varsovia' }))
     const finalFailureScreen = screen.getByRole('alertdialog')
 
     for (let tap = 0; tap < 10; tap += 1) {
@@ -101,16 +105,19 @@ describe('TravelQuiz', () => {
     expect(
       screen.getByRole('heading', { name: '¿Dónde ibas con esa cara de dormida?' }),
     ).toBeInTheDocument()
-    await user.click(
-      screen.getByRole('button', { name: 'Ninguna de las anteriores' }),
-    )
+    await user.click(screen.getByRole('button', { name: 'Poznań' }))
 
     expect(
       screen.getByRole('heading', {
         name: '¡Enhorabuena, has desbloqueado el regalo!',
       }),
     ).toBeInTheDocument()
-    expect(screen.getAllByRole('article')).toHaveLength(3)
+    expect(screen.getAllByRole('article')).toHaveLength(1)
+    expect(
+      screen.getByRole('img', {
+        name: 'Lidia con cara de dormida sentada en el tren rumbo a Poznań',
+      }),
+    ).toHaveAttribute('src', '/assets/trips/praga-tren.jpg')
     await user.click(
       screen.getByRole('button', { name: 'Click para canjear premio' }),
     )
@@ -145,24 +152,36 @@ describe('TravelQuiz', () => {
     ).toBeInTheDocument()
   })
 
-  it('allows the ten retry taps to be entered with the keyboard', async () => {
+  it('keeps keyboard focus in the retry dialog until ten presses recover the question', async () => {
     const user = userEvent.setup()
-    render(<TravelQuiz onExit={vi.fn()} onRedeem={vi.fn()} />)
+    const onSoundToggle = vi.fn()
+    render(
+      <>
+        <button type="button" onClick={onSoundToggle}>Activar sonido</button>
+        <TravelQuiz onExit={vi.fn()} onRedeem={vi.fn()} />
+      </>,
+    )
 
     await user.click(
       screen.getByRole('button', { name: '2 viajes en avión' }),
     )
     const failureScreen = screen.getByRole('alertdialog')
 
-    for (let press = 0; press < 10; press += 1) {
-      fireEvent.keyDown(failureScreen, { key: 'Enter', repeat: false })
-    }
+    expect(failureScreen).toHaveFocus()
+    await user.tab({ shift: true })
+    expect(failureScreen).toHaveFocus()
+    await user.tab()
+    expect(failureScreen).toHaveFocus()
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0')
+
+    await user.keyboard('{Enter}'.repeat(10))
 
     expect(
       screen.getByRole('heading', {
         name: '¿Cuántos viajes hemos hecho en avión durante 2026?',
       }),
-    ).toBeInTheDocument()
+    ).toHaveFocus()
+    expect(onSoundToggle).not.toHaveBeenCalled()
   })
 
   it('starts a new three-second retry window after progress expires', () => {

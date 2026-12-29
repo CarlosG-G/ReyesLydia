@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="title description">
-  <title id="title">Ilustración provisional de un tren en Praga</title>
-  <desc id="description">Ilustración de prueba hasta añadir la foto real del tren durante el viaje a Praga.</desc>
+  <title id="title">Ilustración provisional de un tren</title>
+  <desc id="description">Un tren pasa frente a un paisaje montañoso.</desc>
   <defs>
     <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
       <stop offset="0" stop-color="#b9d8db"/>

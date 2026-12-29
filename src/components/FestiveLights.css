@@ -1,0 +1,467 @@
+.festive-lights {
+  position: fixed;
+  z-index: 15;
+  inset: 0;
+  pointer-events: none;
+}
+
+.festive-lights__ambient {
+  position: absolute;
+  inset: 0;
+  opacity: calc(1 - var(--festive-scroll, 0));
+  transition: opacity 180ms linear;
+}
+
+.festive-lights__grade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgb(255 196 110 / 32%), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgb(190 40 50 / 28%), transparent 50%),
+    radial-gradient(ellipse at 100% 90%, rgb(30 140 80 / 26%), transparent 50%);
+  box-shadow: inset 0 0 12rem 2rem rgb(10 4 6 / 55%);
+  mix-blend-mode: soft-light;
+  animation: festive-fade-in 1.4s 0.9s ease both;
+}
+
+.festive-lights__bokeh {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mix-blend-mode: screen;
+  animation: festive-fade-in 2s 1.1s ease both;
+}
+
+.festive-lights__bokeh span {
+  --bokeh: 255 90 90;
+
+  position: absolute;
+  width: var(--bokeh-size, 5rem);
+  height: var(--bokeh-size, 5rem);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--bokeh) / 55%) 0%, rgb(var(--bokeh) / 22%) 45%, transparent 70%);
+  filter: blur(4px);
+  opacity: 0.55;
+  animation: festive-bokeh 14s ease-in-out infinite alternate;
+}
+
+.festive-lights__bokeh span:nth-child(4n + 2) { --bokeh: 255 214 110; }
+.festive-lights__bokeh span:nth-child(4n + 3) { --bokeh: 100 220 150; }
+.festive-lights__bokeh span:nth-child(4n + 4) { --bokeh: 255 245 220; }
+
+.festive-lights__bokeh span:nth-child(1) { top: 12%; left: 4%; --bokeh-size: 7rem; animation-delay: -2s; }
+.festive-lights__bokeh span:nth-child(2) { top: 22%; left: 88%; --bokeh-size: 5rem; animation-delay: -6s; }
+.festive-lights__bokeh span:nth-child(3) { top: 40%; left: 12%; --bokeh-size: 4rem; animation-delay: -9s; }
+.festive-lights__bokeh span:nth-child(4) { top: 64%; left: 92%; --bokeh-size: 6rem; animation-delay: -1s; }
+.festive-lights__bokeh span:nth-child(5) { top: 78%; left: 6%; --bokeh-size: 5.5rem; animation-delay: -4s; }
+.festive-lights__bokeh span:nth-child(6) { top: 8%; left: 64%; --bokeh-size: 3.5rem; animation-delay: -11s; }
+.festive-lights__bokeh span:nth-child(7) { top: 52%; left: 78%; --bokeh-size: 3rem; animation-delay: -7s; }
+.festive-lights__bokeh span:nth-child(8) { top: 88%; left: 46%; --bokeh-size: 6.5rem; animation-delay: -3s; }
+.festive-lights__bokeh span:nth-child(9) { top: 30%; left: 30%; --bokeh-size: 2.5rem; animation-delay: -12s; }
+.festive-lights__bokeh span:nth-child(10) { top: 70%; left: 26%; --bokeh-size: 3.5rem; animation-delay: -5s; }
+.festive-lights__bokeh span:nth-child(11) { top: 16%; left: 40%; --bokeh-size: 2.8rem; animation-delay: -8s; }
+.festive-lights__bokeh span:nth-child(12) { top: 46%; left: 96%; --bokeh-size: 4.5rem; animation-delay: -10s; }
+.festive-lights__bokeh span:nth-child(13) { top: 92%; left: 80%; --bokeh-size: 4rem; animation-delay: -13s; }
+.festive-lights__bokeh span:nth-child(14) { top: 58%; left: 2%; --bokeh-size: 3rem; animation-delay: -6.5s; }
+.festive-lights__bokeh span:nth-child(15) { top: 36%; left: 60%; --bokeh-size: 2.2rem; animation-delay: -2.5s; }
+.festive-lights__bokeh span:nth-child(16) { top: 82%; left: 62%; --bokeh-size: 2.6rem; animation-delay: -9.5s; }
+
+.festive-lights__garland {
+  position: absolute;
+  top: -0.2rem;
+  right: -1%;
+  left: -1%;
+  height: 2rem;
+  animation: festive-garland-drop 900ms 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.2) both;
+}
+
+.festive-lights__garland svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.festive-lights__garland path {
+  fill: none;
+  stroke: rgb(40 60 40 / 90%);
+  stroke-width: 2.5px;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 45%));
+}
+
+.festive-lights__bulb {
+  --bulb: 255 80 80;
+
+  position: absolute;
+  width: 0.7rem;
+  height: 1.05rem;
+  margin-left: -0.35rem;
+  border-radius: 50% 50% 46% 46% / 40% 40% 60% 60%;
+  background: rgb(var(--bulb) / 25%);
+  transform: rotate(var(--bulb-tilt)) translateY(0.15rem);
+  transform-origin: 50% 0;
+  animation:
+    festive-bulb-on 500ms calc(1s + var(--bulb-delay)) ease-out forwards,
+    festive-bulb-twinkle 2.2s calc(1.6s + var(--bulb-delay)) ease-in-out infinite;
+}
+
+.festive-lights__bulb::before {
+  position: absolute;
+  top: -0.28rem;
+  left: 50%;
+  width: 0.4rem;
+  height: 0.34rem;
+  border-radius: 0.1rem;
+  background: linear-gradient(90deg, #4a5a3a, #8a9a6a, #4a5a3a);
+  content: '';
+  transform: translateX(-50%);
+}
+
+.festive-lights__bulb:nth-child(4n + 3) { --bulb: 255 210 90; }
+.festive-lights__bulb:nth-child(4n + 4) { --bulb: 90 220 140; }
+.festive-lights__bulb:nth-child(4n + 5) { --bulb: 120 170 255; }
+
+.festive-cinema {
+  position: fixed;
+  z-index: 85;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  animation: festive-cinema-on 2.8s ease both;
+}
+
+.festive-cinema--off {
+  animation-name: festive-cinema-off;
+  animation-duration: 3.2s;
+  animation-timing-function: linear;
+}
+
+.festive-cinema__bar {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  left: 0;
+  height: 12vh;
+  background: #050304;
+}
+
+.festive-cinema__bar--top {
+  top: 0;
+  animation: festive-bar-top 2.8s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+.festive-cinema__bar--bottom {
+  bottom: 0;
+  animation: festive-bar-bottom 2.8s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+.festive-cinema--off .festive-cinema__bar {
+  animation-duration: 3.2s;
+}
+
+/* Last warm light closing like an old film iris. */
+.festive-cinema__ember {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120vmax;
+  height: 120vmax;
+  margin: -60vmax 0 0 -60vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 214 150 / 30%) 0%, rgb(255 160 90 / 14%) 30%, transparent 62%);
+  mix-blend-mode: screen;
+  animation: festive-ember-close 3.2s cubic-bezier(0.55, 0, 0.35, 1) both;
+  will-change: transform, opacity;
+}
+
+.festive-cinema__bloom {
+  position: absolute;
+  top: -40vmax;
+  left: 50%;
+  width: 80vmax;
+  height: 80vmax;
+  margin-left: -40vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 236 190 / 95%) 0%, rgb(255 196 110 / 70%) 22%, rgb(200 60 60 / 35%) 45%, transparent 68%);
+  mix-blend-mode: screen;
+  animation: festive-bloom 2.8s ease-out both;
+}
+
+.festive-cinema__streak {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: 2px;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  animation: festive-streak 2.8s ease-in-out both;
+}
+
+.festive-cinema__streak--red {
+  top: 38%;
+  background: linear-gradient(90deg, transparent, rgb(255 80 80 / 90%), transparent);
+  box-shadow: 0 0 1.2rem 0.3rem rgb(255 80 80 / 45%);
+  animation-delay: 0.05s;
+}
+
+.festive-cinema__streak--gold {
+  top: 50%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgb(255 225 150), transparent);
+  box-shadow: 0 0 1.6rem 0.4rem rgb(255 205 110 / 60%);
+}
+
+.festive-cinema__streak--green {
+  top: 62%;
+  background: linear-gradient(90deg, transparent, rgb(90 220 140 / 90%), transparent);
+  box-shadow: 0 0 1.2rem 0.3rem rgb(90 220 140 / 45%);
+  animation-delay: 0.1s;
+}
+
+.festive-cinema__title {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  max-width: 90vw;
+  margin: 0;
+  padding: 0.2em 0.45em;
+  background: linear-gradient(180deg, #fff6d8 0%, #f4d27a 45%, #b8862f 100%);
+  background-clip: text;
+  color: transparent;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.4rem, 4.5vw, 3.2rem);
+  font-style: italic;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+  filter: drop-shadow(0 0 0.6rem rgb(244 210 122 / 65%)) drop-shadow(0 0.25rem 0.5rem rgb(0 0 0 / 80%));
+  animation: festive-title 2.8s ease both;
+}
+
+.festive-cinema__title span {
+  color: #f4d27a;
+  font-size: 0.6em;
+  font-style: normal;
+  vertical-align: middle;
+}
+
+.festive-cinema__title--off {
+  letter-spacing: 0.08em;
+  animation: festive-title-off 3.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+  will-change: transform, opacity;
+}
+
+/* Switching off: bulbs fade from the centre outwards, then the garland lifts away. */
+.festive-lights--off .festive-lights__ambient {
+  animation: festive-ambient-out 1.6s ease-out forwards;
+}
+
+.festive-lights--off .festive-lights__bulb {
+  background: rgb(var(--bulb));
+  box-shadow: 0 0 0.9rem 0.25rem rgb(var(--bulb) / 70%);
+  animation: festive-bulb-off 650ms calc(0.25s + var(--bulb-delay) * 0.8) ease-in forwards;
+}
+
+.festive-lights--off .festive-lights__garland {
+  animation: festive-garland-out 0.9s 1.9s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+
+/* Dimmed room after switching the lights off: titles keep a faint backlight. */
+.festive-night {
+  position: fixed;
+  z-index: 14;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgb(4 3 6 / 48%), rgb(2 1 3 / 72%) 75%),
+    rgb(2 1 3 / 20%);
+  pointer-events: none;
+  animation: festive-night-in 2.4s 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.experience--dark .christmas-lights {
+  position: relative;
+  z-index: 16;
+}
+
+.experience :is(h1, h2) {
+  transition: filter 1.2s ease, color 1.2s ease;
+}
+
+.experience--lit :is(h1, h2) {
+  filter:
+    drop-shadow(0 0 0.18em rgb(255 214 140 / 70%))
+    drop-shadow(0 0 0.6em rgb(255 170 90 / 45%))
+    drop-shadow(0 0 1.4em rgb(255 120 80 / 25%));
+}
+
+.experience--dark :is(h1, h2) {
+  filter:
+    drop-shadow(0 0 0.15em rgb(255 205 130 / 85%))
+    drop-shadow(0 0 0.55em rgb(255 170 90 / 60%))
+    drop-shadow(0 0 1.3em rgb(255 140 80 / 35%));
+}
+
+.festive-cinema__grain {
+  position: absolute;
+  z-index: 4;
+  inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  animation: festive-grain 0.4s steps(4) infinite;
+}
+
+@keyframes festive-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes festive-garland-drop {
+  from { opacity: 0; transform: translateY(-3.5rem); }
+}
+
+@keyframes festive-bulb-on {
+  0% { background: rgb(var(--bulb) / 25%); box-shadow: none; }
+  30% { background: rgb(var(--bulb)); box-shadow: 0 0 1.4rem 0.5rem rgb(var(--bulb) / 85%); }
+  45% { background: rgb(var(--bulb) / 40%); box-shadow: none; }
+  100% { background: rgb(var(--bulb)); box-shadow: 0 0 0.9rem 0.25rem rgb(var(--bulb) / 70%), 0 0 2.2rem 0.5rem rgb(var(--bulb) / 25%); }
+}
+
+@keyframes festive-bulb-twinkle {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(0.65); }
+}
+
+@keyframes festive-bokeh {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+  50% { opacity: 0.7; }
+  100% { transform: translate(2.5rem, -3rem) scale(1.25); opacity: 0.4; }
+}
+
+@keyframes festive-cinema-on {
+  0% { background: rgb(5 3 4 / 0%); }
+  22% { background: rgb(5 3 4 / 82%); }
+  40% { background: rgb(5 3 4 / 70%); }
+  75% { background: rgb(5 3 4 / 25%); }
+  100% { background: rgb(5 3 4 / 0%); }
+}
+
+@keyframes festive-cinema-off {
+  0% { background: rgb(5 3 4 / 0%); }
+  30% { background: rgb(5 3 4 / 38%); }
+  65% { background: rgb(5 3 4 / 52%); }
+  100% { background: rgb(5 3 4 / 0%); }
+}
+
+@keyframes festive-title-off {
+  0%, 8% { opacity: 0; transform: translate(-50%, -50%) scale(0.94); }
+  30% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  58% { opacity: 1; }
+  62% { opacity: 0.45; }
+  66% { opacity: 1; }
+  80% { opacity: 0.85; transform: translate(-50%, -50%) scale(1.01); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.03); }
+}
+
+@keyframes festive-ember-close {
+  0% { opacity: 0; transform: scale(1); }
+  20% { opacity: 1; transform: scale(1); }
+  85% { opacity: 0.7; transform: scale(0.08); }
+  100% { opacity: 0; transform: scale(0.02); }
+}
+
+@keyframes festive-ambient-out {
+  to { opacity: 0; }
+}
+
+@keyframes festive-bulb-off {
+  0% { background: rgb(var(--bulb)); box-shadow: 0 0 0.9rem 0.25rem rgb(var(--bulb) / 70%); }
+  25% { background: rgb(var(--bulb) / 45%); box-shadow: 0 0 0.3rem 0 rgb(var(--bulb) / 30%); }
+  45% { background: rgb(var(--bulb)); box-shadow: 0 0 1.1rem 0.3rem rgb(var(--bulb) / 75%); }
+  100% { background: rgb(var(--bulb) / 18%); box-shadow: 0 0 0 0 rgb(var(--bulb) / 0%); }
+}
+
+@keyframes festive-garland-out {
+  to { opacity: 0; transform: translateY(-2.5rem); }
+}
+
+@keyframes festive-night-in {
+  from { opacity: 0; }
+}
+
+@keyframes festive-bar-top {
+  0% { transform: translateY(-100%); }
+  15%, 80% { transform: translateY(0); }
+  100% { transform: translateY(-100%); }
+}
+
+@keyframes festive-bar-bottom {
+  0% { transform: translateY(100%); }
+  15%, 80% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes festive-bloom {
+  0%, 25% { opacity: 0; transform: scale(0.1); }
+  42% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+
+@keyframes festive-streak {
+  0%, 22% { opacity: 0; transform: scaleX(0); }
+  40% { opacity: 1; transform: scaleX(1); }
+  70% { opacity: 0.6; }
+  100% { opacity: 0; transform: scaleX(1.1) translateY(-0.5rem); }
+}
+
+@keyframes festive-title {
+  0%, 25% { opacity: 0; letter-spacing: 0.5em; transform: translate(-50%, -50%) scale(1.15); }
+  45% { opacity: 1; letter-spacing: 0.08em; transform: translate(-50%, -50%) scale(1); }
+  78% { opacity: 1; letter-spacing: 0.04em; transform: translate(-50%, -50%) scale(0.98); }
+  100% { opacity: 0; letter-spacing: 0.02em; transform: translate(-50%, -50%) scale(0.95); }
+}
+
+@keyframes festive-grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-5%, 3%); }
+  50% { transform: translate(4%, -4%); }
+  75% { transform: translate(-3%, -2%); }
+  100% { transform: translate(2%, 5%); }
+}
+
+@media (max-width: 760px) {
+  .festive-lights__garland {
+    height: 1.6rem;
+  }
+
+  .festive-lights__bulb {
+    width: 0.5rem;
+    height: 0.78rem;
+    margin-left: -0.25rem;
+  }
+
+  .festive-cinema__bar {
+    height: 9vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-cinema,
+  .festive-lights--off {
+    display: none;
+  }
+
+  .festive-lights *,
+  .festive-lights__grade,
+  .festive-lights__bokeh,
+  .festive-night {
+    animation: none !important;
+  }
+
+  .festive-lights__bulb {
+    background: rgb(var(--bulb));
+    box-shadow: 0 0 0.9rem 0.25rem rgb(var(--bulb) / 70%);
+  }
+}

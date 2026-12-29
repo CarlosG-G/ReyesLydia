@@ -29,8 +29,7 @@
 }
 
 .gift-selection__back:hover,
-.gift-selection__back:focus-visible,
-.gift-card__keyboard-scratch:focus-visible {
+.gift-selection__back:focus-visible {
   border-color: #e6ca9a;
   outline: 2px solid #fff4dc;
   outline-offset: 3px;
@@ -208,24 +207,6 @@
 .gift-card__opened-label {
   color: #e6ca9a;
   font-weight: 650;
-}
-
-.gift-card__keyboard-scratch {
-  display: block;
-  min-height: 2.6rem;
-  margin: 0.75rem auto 0;
-  padding: 0.5rem 1rem;
-  border: 1px solid rgb(230 202 154 / 34%);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 4%);
-  color: #f7f0e5;
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.78rem;
-}
-
-.gift-card__keyboard-scratch:hover {
-  background: rgb(230 202 154 / 10%);
 }
 
 @keyframes gift-reveal {

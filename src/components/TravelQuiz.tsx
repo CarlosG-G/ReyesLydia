@@ -2,32 +2,20 @@ import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { ArrowLeft, ArrowRight, Plane, RotateCcw, Sparkles } from 'lucide-react'
 import { airTrips } from '../content/trips'
+import FramedPhoto from './FramedPhoto'
 import './TravelQuiz.css'
 
 const ANSWER_CHOICES = [3, 4, 2]
 const SECOND_ANSWER_CHOICES = ['Canarias', 'Marruecos', 'Polonia']
 const AIRESUR_ANSWER_CHOICES = ['Canarias', 'Sevilla', 'Marruecos', 'Polonia']
-const PRAGUE_ANSWER_CHOICES = [
-  'Polonia',
-  'Marruecos',
-  'Canarias',
-  'Ninguna de las anteriores',
-]
+const TRAIN_ANSWER = 'Poznań'
+const TRAIN_ANSWER_CHOICES = ['Wrocław', 'Cracovia', TRAIN_ANSWER, 'Varsovia']
 const GIFT_MEMORIES = [
   {
-    title: 'Praga',
-    src: '/assets/trips/praga-viena-01.svg',
-    alt: 'Imagen provisional 1 de nuestro viaje a Praga y Viena',
-  },
-  {
-    title: 'Viena',
-    src: '/assets/trips/praga-viena-02.svg',
-    alt: 'Imagen provisional 2 de nuestro viaje a Praga y Viena',
-  },
-  {
-    title: 'Praga y Viena',
-    src: '/assets/trips/praga-viena-03.svg',
-    alt: 'Imagen provisional 3 de nuestro viaje a Praga y Viena',
+    title: 'Rumbo a Poznań',
+    src: '/assets/trips/praga-tren.jpg',
+    alt: 'Lidia con cara de dormida sentada en el tren rumbo a Poznań',
+    caption: 'Medio dormida, pero rumbo a Poznań.',
   },
 ]
 const RETRY_TAP_TARGET = 10
@@ -51,6 +39,7 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
   const [questionIndex, setQuestionIndex] = useState(0)
   const [retryTapCount, setRetryTapCount] = useState(0)
   const failureScreenRef = useRef<HTMLElement>(null)
+  const stageHeadingRef = useRef<HTMLHeadingElement>(null)
   const retryTapCountRef = useRef(0)
   const retryTimerRef = useRef<number | null>(null)
   const answerChoices =
@@ -60,13 +49,15 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
         ? SECOND_ANSWER_CHOICES
         : questionIndex === 2
           ? AIRESUR_ANSWER_CHOICES
-          : PRAGUE_ANSWER_CHOICES
+          : TRAIN_ANSWER_CHOICES
 
   useEffect(() => {
     if (stage === 'failure') {
       failureScreenRef.current?.focus()
+    } else {
+      stageHeadingRef.current?.focus()
     }
-  }, [stage])
+  }, [stage, questionIndex])
 
   useEffect(
     () => () => {
@@ -106,6 +97,11 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
   }
 
   const handleFailureKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'Tab') {
+      event.preventDefault()
+      return
+    }
+
     if (
       event.repeat ||
       (event.key !== 'Enter' && event.key !== ' ')
@@ -125,7 +121,7 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
           ? 'Canarias'
           : questionIndex === 2
             ? 'Sevilla'
-            : 'Ninguna de las anteriores'
+            : TRAIN_ANSWER
 
     if (answer === correctAnswer) {
       setStage(
@@ -234,7 +230,7 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
               <p className="travel-quiz__eyebrow">PON A PRUEBA TU MEMORIA</p>
               {questionIndex === 2 && (
                 <figure className="travel-quiz__question-photo">
-                  <img
+                  <FramedPhoto
                     src="/assets/trips/sevilla-airesur.jpg"
                     alt="Una ballena y unos delfines gigantes colgando del techo de un centro comercial"
                   />
@@ -242,13 +238,13 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
               )}
               {questionIndex === 3 && (
                 <figure className="travel-quiz__question-photo">
-                  <img
+                  <FramedPhoto
                     src="/assets/trips/praga-tren.jpg"
                     alt="Lidia con cara de dormida sentada en un tren"
                   />
                 </figure>
               )}
-              <h1 id="travel-quiz-title">
+              <h1 id="travel-quiz-title" ref={stageHeadingRef} tabIndex={-1}>
                 {questionIndex === 0
                   ? '¿Cuántos viajes hemos hecho en avión durante 2026?'
                   : questionIndex === 1
@@ -300,34 +296,26 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
                     <Sparkles size={24} strokeWidth={1.5} />
                   </span>
                   <p className="travel-quiz__eyebrow">¡RESPUESTA CORRECTA!</p>
-                  <h1 id="travel-quiz-title">
+                  <h1 id="travel-quiz-title" ref={stageHeadingRef} tabIndex={-1}>
                     Tres viajes, tres recuerdos por descubrir.
                   </h1>
                   <p className="travel-quiz__hint">
                     Hemos volado a Marruecos, Canarias y Polonia. Y sí, hay fotos
                     de los tres.
                   </p>
-                  <div className="travel-quiz__trips">
-                    {airTrips.map((trip, tripIndex) => (
+                  <div className="travel-quiz__trips travel-quiz__trips--mosaic">
+                    {airTrips.map((trip) => (
                       <article
-                        className="travel-quiz__trip"
+                        className="travel-quiz__trip travel-quiz__trip--photo"
+                        data-destination={trip.id}
                         key={trip.id}
-                        aria-labelledby={`trip-${trip.id}`}
+                        aria-label={trip.name}
                       >
-                        <div className="travel-quiz__trip-heading">
-                          <span className="travel-quiz__trip-number">
-                            {String(tripIndex + 1).padStart(2, '0')}
-                          </span>
-                          <h2 id={`trip-${trip.id}`}>{trip.name}</h2>
-                        </div>
-                        <div className="travel-quiz__photos">
-                          {trip.photos.map((photo) => (
-                            <figure className="travel-quiz__photo" key={photo.src}>
-                              <img src={photo.src} alt={photo.alt} loading="lazy" />
-                              <figcaption>{trip.name}</figcaption>
-                            </figure>
-                          ))}
-                        </div>
+                        <FramedPhoto
+                          frameClassName="travel-quiz__trip-photo"
+                          src={trip.photos[0].src}
+                          alt={trip.photos[0].alt}
+                        />
                       </article>
                     ))}
                   </div>
@@ -346,7 +334,9 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
                     <Sparkles size={24} strokeWidth={1.5} />
                   </span>
                   <p className="travel-quiz__eyebrow">¡RESPUESTA CORRECTA!</p>
-                  <h1 id="travel-quiz-title">¡Exacto, fue Canarias!</h1>
+                  <h1 id="travel-quiz-title" ref={stageHeadingRef} tabIndex={-1}>
+                    ¡Exacto, fue Canarias!
+                  </h1>
                   <p className="travel-quiz__hint">
                     Canarias fue la parada entre Marruecos y Polonia.
                   </p>
@@ -376,13 +366,15 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
                     <Sparkles size={24} strokeWidth={1.5} />
                   </span>
                   <p className="travel-quiz__eyebrow">¡RESPUESTA CORRECTA!</p>
-                  <h1 id="travel-quiz-title">¡Era en Sevilla!</h1>
+                  <h1 id="travel-quiz-title" ref={stageHeadingRef} tabIndex={-1}>
+                    ¡Era en Sevilla!
+                  </h1>
                   <p className="travel-quiz__hint">
                     La ballena y los delfines colgando del techo eran de Airesur.
                   </p>
                   <article className="travel-quiz__memory-card">
                     <figure>
-                      <img
+                      <FramedPhoto
                         src="/assets/trips/sevilla-airesur.jpg"
                         alt="Una ballena y unos delfines gigantes colgando del techo de Airesur, en Sevilla"
                       />
@@ -409,11 +401,11 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
                     <Sparkles size={24} strokeWidth={1.5} />
                   </span>
                   <p className="travel-quiz__eyebrow">REGALO DE NAVIDAD</p>
-                  <h1 id="travel-quiz-title">
+                  <h1 id="travel-quiz-title" ref={stageHeadingRef} tabIndex={-1}>
                     ¡Enhorabuena, has desbloqueado el regalo!
                   </h1>
                   <p className="travel-quiz__hint">
-                    Tres recuerdos de nuestro viaje a Praga y Viena.
+                    Un recuerdo de nuestro viaje a Poznań.
                   </p>
                   <div className="travel-quiz__trips">
                     {GIFT_MEMORIES.map((memory, index) => (
@@ -430,8 +422,8 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
                         </div>
                         <div className="travel-quiz__photos">
                           <figure className="travel-quiz__photo">
-                            <img src={memory.src} alt={memory.alt} />
-                            <figcaption>Imagen provisional</figcaption>
+                            <FramedPhoto src={memory.src} alt={memory.alt} />
+                            <figcaption>{memory.caption}</figcaption>
                           </figure>
                         </div>
                       </article>

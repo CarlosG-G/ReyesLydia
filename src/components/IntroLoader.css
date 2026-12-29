@@ -1,0 +1,482 @@
+.intro-open,
+.intro-open body {
+  overflow: hidden;
+}
+
+.intro {
+  --glow-on:
+    blur(0) drop-shadow(0 0 4px rgb(255 226 150 / 0.95)) drop-shadow(0 0 18px rgb(255 176 46 / 0.65))
+    drop-shadow(0 8px 14px rgb(0 0 0 / 0.85));
+  --glow-off:
+    blur(16px) drop-shadow(0 0 0 rgb(255 226 150 / 0)) drop-shadow(0 0 0 rgb(255 176 46 / 0))
+    drop-shadow(0 0 0 rgb(0 0 0 / 0));
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 1.5rem;
+  color: #fff4d6;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 48%, rgb(120 72 14 / 0.35), transparent 70%),
+    radial-gradient(ellipse at 50% 120%, #1b1430 0%, transparent 60%),
+    #07060b;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.intro__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.intro__bars,
+.intro__dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Cinematic letterbox bars */
+.intro__bars::before,
+.intro__bars::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 11vh;
+  background: #000;
+  animation: intro-bar 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.intro__bars::before {
+  top: 0;
+  transform-origin: top;
+}
+
+.intro__bars::after {
+  bottom: 0;
+  transform-origin: bottom;
+}
+
+.intro__dust span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffd98a;
+  box-shadow: 0 0 8px 2px rgb(255 190 80 / 0.7);
+  opacity: 0;
+  animation: intro-dust 5s ease-in-out var(--twinkle) infinite;
+}
+
+.intro__trailer {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: min(100%, 60rem);
+  text-align: center;
+  transition:
+    transform 0.5s ease,
+    opacity 0.5s ease;
+}
+
+.intro__line {
+  grid-area: 1 / 1;
+  position: relative;
+  margin: 0;
+  line-height: 1.05;
+}
+
+/* Golden backlight glowing behind the words */
+.intro__line::before {
+  content: '';
+  position: absolute;
+  inset: -30% -10%;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgb(255 186 70 / 0.45), transparent 65%);
+  filter: blur(18px);
+  opacity: 0;
+}
+
+.intro__line--one {
+  font-size: clamp(3.4rem, 14vw, 8.5rem);
+  letter-spacing: 0.04em;
+  animation: intro-line-out 0.7s ease-in 3s forwards;
+}
+
+.intro__line--one::before {
+  animation: intro-backlight 2.6s ease-out 0.4s both;
+}
+
+.intro__line--two {
+  display: grid;
+  gap: 0.35em;
+}
+
+.intro__line--two::before {
+  animation: intro-backlight-hold 2.4s ease-out 4.6s both;
+}
+
+/* Lens flare sweeping across the title */
+.intro__line--two::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -20%;
+  width: 140%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgb(255 236 190 / 0.95) 50%, transparent);
+  box-shadow: 0 0 18px 4px rgb(255 200 110 / 0.55);
+  opacity: 0;
+  transform: scaleX(0);
+  animation: intro-flare 1.4s ease-out 5.8s both;
+}
+
+.intro__small {
+  font-size: clamp(1.25rem, 5vw, 2.4rem);
+  font-style: italic;
+  letter-spacing: 0.08em;
+}
+
+.intro__big {
+  font-size: clamp(2.9rem, 12vw, 7.2rem);
+  letter-spacing: 0.03em;
+}
+
+.intro__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.intro__word + .intro__word {
+  margin-left: 0.28em;
+}
+
+.intro__letter {
+  display: inline-block;
+  color: transparent;
+  background: linear-gradient(180deg, #fffbe9 0%, #ffe08a 38%, #e0a83a 62%, #8a5a12 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  opacity: 0;
+  filter: var(--glow-off);
+  animation: intro-letter 1s cubic-bezier(0.2, 0.75, 0.25, 1) var(--delay) forwards;
+}
+
+.intro__progress {
+  position: absolute;
+  bottom: calc(11vh + 1.4rem);
+  left: 50%;
+  z-index: 4;
+  width: min(60vw, 16rem);
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(255 226 160 / 0.15);
+  transform: translateX(-50%);
+}
+
+.intro__progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #8a5a12, #ffe08a);
+  box-shadow: 0 0 10px rgb(255 200 90 / 0.8);
+  transition: width 0.5s ease;
+}
+
+.intro__skip {
+  position: absolute;
+  top: calc(11vh + 0.9rem);
+  right: 1rem;
+  z-index: 4;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgb(255 226 160 / 0.35);
+  border-radius: 999px;
+  color: #f6dfa5;
+  background: rgb(0 0 0 / 0.35);
+  font: 600 0.78rem/1 system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.intro__status {
+  position: absolute;
+  bottom: calc(11vh + 2.4rem);
+  z-index: 4;
+  margin: 0;
+  color: #f1d899;
+  font-style: italic;
+  animation: intro-pulse 1.6s ease-in-out infinite;
+}
+
+.intro[data-stage='contract'] .intro__trailer {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+.intro[data-stage='enter'] .intro__trailer {
+  transform: translateY(-2.5rem);
+}
+
+.intro__contract {
+  position: absolute;
+  z-index: 5;
+  width: min(92vw, 30rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: 1.6rem 1.5rem 1.3rem;
+  border: 1px solid rgb(255 214 130 / 0.6);
+  border-radius: 18px;
+  color: #3a2a12;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgb(255 255 255 / 0.7), transparent 60%),
+    linear-gradient(170deg, #fff6df, #f3dfb0 60%, #e8c886);
+  box-shadow:
+    0 0 0 6px rgb(255 214 130 / 0.12),
+    0 0 60px rgb(255 180 60 / 0.35),
+    0 30px 60px rgb(0 0 0 / 0.6);
+  animation: intro-contract 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.15) 0.35s both;
+}
+
+.intro__crown {
+  color: #b07a1f;
+}
+
+.intro__contract h2 {
+  margin: 0.3rem 0 0.8rem;
+  color: #6b4610;
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+}
+
+.intro__contract ol {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.intro__copyright {
+  margin: 0 0 1.1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.intro__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  color: #2b1d05;
+  background: linear-gradient(180deg, #ffe9a8, #e0a83a);
+  box-shadow:
+    0 0 0 1px rgb(120 80 10 / 0.4),
+    0 8px 24px rgb(224 168 58 / 0.55);
+  font: 700 1rem/1 system-ui, sans-serif;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.intro__action:hover,
+.intro__action:focus-visible {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgb(120 80 10 / 0.4),
+    0 12px 32px rgb(255 190 70 / 0.75);
+}
+
+.intro__action:focus-visible,
+.intro__skip:focus-visible {
+  outline: 2px solid #fff4d6;
+  outline-offset: 3px;
+}
+
+.intro__signature {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #7a5a24;
+}
+
+.intro__enter {
+  position: absolute;
+  bottom: calc(11vh + 3.2rem);
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  animation: intro-contract 0.6s ease-out both;
+}
+
+.intro__enter .intro__copyright {
+  margin: 0;
+  color: #d9c08a;
+  font-weight: 400;
+}
+
+.intro--leaving {
+  animation: intro-leave 0.9s ease-in forwards;
+  pointer-events: none;
+}
+
+.intro--instant .intro__line--one {
+  display: none;
+}
+
+.intro--instant .intro__letter,
+.intro--instant .intro__line::before,
+.intro--instant .intro__bars::before,
+.intro--instant .intro__bars::after {
+  animation: none;
+  opacity: 1;
+  filter: var(--glow-on);
+}
+
+.intro--instant .intro__bars::before,
+.intro--instant .intro__bars::after {
+  filter: none;
+}
+
+.intro--instant .intro__line::before {
+  filter: blur(18px);
+  opacity: 0.8;
+}
+
+@keyframes intro-bar {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes intro-dust {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-24px) scale(1);
+  }
+}
+
+@keyframes intro-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em) scale(1.7);
+    filter: var(--glow-off);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: var(--glow-on);
+  }
+}
+
+@keyframes intro-line-out {
+  to {
+    opacity: 0;
+    transform: scale(1.12);
+    filter: blur(10px);
+  }
+}
+
+@keyframes intro-backlight {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+}
+
+@keyframes intro-backlight-hold {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+}
+
+@keyframes intro-flare {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  35% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.1);
+  }
+}
+
+@keyframes intro-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes intro-contract {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+}
+
+@keyframes intro-leave {
+  to {
+    opacity: 0;
+    transform: scale(1.08);
+    filter: blur(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro,
+  .intro__dust span,
+  .intro__contract,
+  .intro__enter,
+  .intro__status,
+  .intro__progress span {
+    transition: none;
+  }
+
+  .intro__dust span {
+    opacity: 0.5;
+  }
+
+  .intro__trailer {
+    transition: none;
+  }
+}

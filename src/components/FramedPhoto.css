@@ -1,0 +1,46 @@
+.framed-photo {
+  --framed-gold: rgb(244 210 122 / 85%);
+  --framed-corner: 1.1rem;
+
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  background: #1d1520;
+}
+
+.framed-photo::before {
+  position: absolute;
+  z-index: -1;
+  inset: -12%;
+  background: var(--framed-src) center / cover no-repeat;
+  content: '';
+  filter: blur(16px) brightness(0.5) saturate(1.25);
+}
+
+.framed-photo::after {
+  position: absolute;
+  inset: 0.4rem;
+  background:
+    linear-gradient(var(--framed-gold), var(--framed-gold)) top left / var(--framed-corner) 2px,
+    linear-gradient(var(--framed-gold), var(--framed-gold)) top left / 2px var(--framed-corner),
+    linear-gradient(var(--framed-gold), var(--framed-gold)) top right / var(--framed-corner) 2px,
+    linear-gradient(var(--framed-gold), var(--framed-gold)) top right / 2px var(--framed-corner),
+    linear-gradient(var(--framed-gold), var(--framed-gold)) bottom left / var(--framed-corner) 2px,
+    linear-gradient(var(--framed-gold), var(--framed-gold)) bottom left / 2px var(--framed-corner),
+    linear-gradient(var(--framed-gold), var(--framed-gold)) bottom right / var(--framed-corner) 2px,
+    linear-gradient(var(--framed-gold), var(--framed-gold)) bottom right / 2px var(--framed-corner);
+  background-repeat: no-repeat;
+  content: '';
+  filter: drop-shadow(0 0 3px rgb(244 210 122 / 60%));
+  pointer-events: none;
+}
+
+.framed-photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+  filter: drop-shadow(0 0.4rem 0.9rem rgb(0 0 0 / 45%));
+}

@@ -4,8 +4,8 @@ Cuando te lo pida, pega aquí las fotografías que quieras incluir. Puedes usar 
 
 Como el sitio publicado será accesible mediante un enlace público, evita imágenes íntimas o información que no quieras que otras personas puedan ver.
 
-El quiz usa ilustraciones provisionales en `trips/`; se podrán reemplazar por las fotos reales de cada viaje cuando las compartas. Para la pregunta del Big Ben, la foto esperada es `trips/big-ben-canarias.jpg` y el vídeo de los buggies es `trips/buggies-canarias.mp4`. El lugar exacto del centro comercial y el casino queda pendiente de confirmar.
+Las fotos reales viven en `assets-src/` como texto base64 (los `.mp4` grandes partidos en `.b64.partN`). `npm run dev` y `npm run build` ejecutan antes `scripts/decode-assets.mjs`, que las genera en `public/assets/trips/` y `public/assets/recuerdos/` (ignoradas por Git).
 
-Para la pregunta final, la foto del tren puede guardarse como `trips/praga-tren.jpg` y las tres fotos de las tarjetas como `trips/praga-viena-01.jpg`, `trips/praga-viena-02.jpg` y `trips/praga-viena-03.jpg`.
+Las fotos de `recuerdos/` alimentan la galería «El expositor de nuestros mejores momentos»; sus títulos y textos están en `src/content/memories.ts`. Las fotos del quiz están referenciadas desde `src/content/trips.ts` y `src/components/TravelQuiz.tsx`.
 
-La página de regalos usa ilustraciones SVG originales en `gifts/` para el spa capilar, El Barrio, el análisis de ADN y Antoñito Molina. Se revelan al rascar cada envoltorio; las imágenes están pensadas como arte generado para la experiencia, no como fotografías oficiales.
+La página de regalos usa ilustraciones SVG originales en `gifts/` para el spa capilar, El Barrio, el análisis de ADN, Antoñito Molina, las entradas para ver el Falla en Sevilla y la Mystery Box. Los regalos se abren al retirar al menos el 80 % del envoltorio arrastrando con el ratón pulsado o deslizando el dedo. Las imágenes no son fotografías oficiales. En la web solo se muestra el exterior de la Mystery Box.

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowDown, Heart, ImageOff, Plus } from 'lucide-react'
 import type { Memory } from '../content/memories'
+import FramedPhoto from './FramedPhoto'
 import './MemoryAlbum.css'
 
 interface MemoryAlbumProps {
@@ -65,11 +66,10 @@ function MemoryAlbum({ memories: items }: MemoryAlbumProps) {
                         <span>Imagen no disponible</span>
                       </span>
                     ) : (
-                      <img
-                        className="memory-card__image"
+                      <FramedPhoto
+                        frameClassName="memory-card__image"
                         src={memory.imageSrc}
                         alt={memory.imageAlt}
-                        loading="lazy"
                         decoding="async"
                         onError={() =>
                           setFailedImageIds((failedIds) =>

@@ -28,14 +28,6 @@ export const airTrips: readonly AirTrip[] = [
         src: '/assets/trips/canarias-01.jpg',
         alt: 'Carlos y Lidia frente a las letras de Las Palmas de Gran Canaria',
       },
-      {
-        src: '/assets/trips/buggies-canarias.jpg',
-        alt: 'Carlos y Lidia montados en un buggy en Canarias',
-      },
-      {
-        src: '/assets/trips/buggies-canarias-02.jpg',
-        alt: 'Carlos y Lidia junto a la fila de buggies en Canarias',
-      },
     ],
   },
   {

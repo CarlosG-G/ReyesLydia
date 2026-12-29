@@ -1,33 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
-  <title id="title">Entradas FRONT STAGE para El Barrio y un sombrero</title>
-  <desc id="description">Ilustración original de un escenario flamenco nocturno con sombrero y entradas FRONT STAGE.</desc>
+  <title id="title">El Barrio · FRONT STAGE</title>
+  <desc id="description">Cartel ilustrado con un sombrero negro, luz dorada y un pase de primera fila.</desc>
   <defs>
-    <linearGradient id="night" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stop-color="#142437"/>
-      <stop offset="1" stop-color="#592d3d"/>
-    </linearGradient>
-    <radialGradient id="spotlight">
-      <stop offset="0" stop-color="#e6bf77" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#e6bf77" stop-opacity="0"/>
+    <radialGradient id="stage" cx=".49" cy=".53" r=".65">
+      <stop stop-color="#56333b"/>
+      <stop offset=".58" stop-color="#211b2b"/>
+      <stop offset="1" stop-color="#0e111c"/>
     </radialGradient>
+    <linearGradient id="felt" x2=".28" y2="1">
+      <stop stop-color="#423541"/>
+      <stop offset=".38" stop-color="#241e2a"/>
+      <stop offset="1" stop-color="#100e17"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="1" y2="1">
+      <stop stop-color="#f7e5b3"/>
+      <stop offset="1" stop-color="#bd854c"/>
+    </linearGradient>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M13 0 26 13 13 26 0 13Z" fill="none" stroke="#f7e5b3" stroke-opacity=".09"/>
+    </pattern>
   </defs>
-  <rect width="900" height="600" fill="url(#night)"/>
-  <ellipse cx="450" cy="272" rx="420" ry="260" fill="url(#spotlight)"/>
-  <path d="M120 0 317 356H95zm660 0L583 356h222z" fill="#e8c780" opacity=".15"/>
-  <path d="M0 474c140-53 260-36 388 0s292 42 512-8v134H0z" fill="#101825"/>
-  <g fill="#090f18">
-    <circle cx="96" cy="470" r="35"/><circle cx="166" cy="486" r="40"/>
-    <circle cx="260" cy="470" r="32"/><circle cx="348" cy="488" r="38"/>
-    <circle cx="455" cy="472" r="41"/><circle cx="555" cy="489" r="35"/>
-    <circle cx="650" cy="470" r="40"/><circle cx="756" cy="488" r="36"/>
-    <circle cx="840" cy="468" r="39"/>
+  <rect width="900" height="600" fill="url(#stage)"/>
+  <rect width="900" height="600" fill="url(#grid)"/>
+  <path d="M116 36 401 405H167ZM784 36 499 405h234Z" fill="#edb574" opacity=".1"/>
+  <rect x="34" y="34" width="832" height="532" rx="20" fill="none" stroke="#d7a367" stroke-opacity=".65" stroke-width="2"/>
+  <path d="M84 105h130m472 0h130M84 504h116m500 0h116" stroke="#d4a36a" opacity=".68" stroke-width="2"/>
+  <g fill="#eac991">
+    <path d="M178 263l4 14 14 4-14 4-4 14-4-14-14-4 14-4Zm535 22 4 14 14 4-14 4-4 14-4-14-14-4 14-4Z"/>
+    <circle cx="130" cy="345" r="3"/><circle cx="769" cy="251" r="3"/>
+    <circle cx="208" cy="397" r="3"/><circle cx="777" cy="373" r="3"/>
   </g>
-  <path d="M604 179c58-15 110-2 148 24-44 27-98 37-155 19-30-10-42-27-32-37 9-9 22-9 39-6z" fill="#151a22" stroke="#e4bd76" stroke-width="5"/>
-  <path d="M584 215c46 16 111 18 164-1" fill="none" stroke="#e4bd76" stroke-width="6"/>
-  <text x="450" y="175" fill="#f4d18c" font-family="Georgia,serif" font-size="68" font-weight="700" letter-spacing="8" text-anchor="middle">EL BARRIO</text>
-  <text x="450" y="286" fill="#fff5df" font-family="sans-serif" font-size="72" font-weight="900" letter-spacing="5" text-anchor="middle">FRONT STAGE</text>
-  <text x="450" y="335" fill="#f2d89e" font-family="sans-serif" font-size="22" letter-spacing="7" text-anchor="middle">+ SOMBRERO</text>
-  <path d="M243 402v-41m414 41v-41M225 361h452" stroke="#f1d18f" stroke-width="5"/>
-  <circle cx="243" cy="354" r="8" fill="#fff0bd"/><circle cx="450" cy="354" r="8" fill="#fff0bd"/><circle cx="657" cy="354" r="8" fill="#fff0bd"/>
-  <rect x="30" y="28" width="840" height="544" rx="24" fill="none" stroke="#e8c780" stroke-opacity=".52" stroke-width="2"/>
+  <text x="450" y="114" fill="#ecd09c" font-family="sans-serif" font-size="21" font-weight="700" letter-spacing="6" text-anchor="middle">EN CONCIERTO</text>
+  <text x="450" y="210" fill="#fff1d3" font-family="Georgia,serif" font-size="92" font-weight="700" letter-spacing="3" text-anchor="middle">EL BARRIO</text>
+  <ellipse cx="450" cy="416" rx="211" ry="25" fill="#080710" opacity=".65"/>
+  <g transform="rotate(-8 450 346)">
+    <path d="M240 373c39-35 132-47 222-46 101 0 189 15 202 44 14 31-87 55-204 51-122-4-244-24-220-49Z" fill="url(#felt)" stroke="#d8a46a" stroke-width="3"/>
+    <path d="M332 370c17-17 24-70 36-92 8-15 33-11 60-7 32 6 46-13 72-15 33-2 44 44 61 113-49 21-163 20-229 1Z" fill="url(#felt)" stroke="#cd9967" stroke-width="3"/>
+    <path d="M345 345c62 18 153 18 208-3l8 27c-49 21-163 20-229 1Z" fill="#11111c"/>
+    <path d="M337 364c62 20 164 19 220-2" fill="none" stroke="#ad744b" stroke-width="2"/>
+    <path d="M390 281c36 13 82 10 112-14" fill="none" stroke="#ae8280" stroke-opacity=".54" stroke-width="2"/>
+    <rect x="523" y="350" width="23" height="16" rx="3" fill="none" stroke="#f0c98e" stroke-width="2"/>
+  </g>
+  <path d="M184 464h532v20a20 20 0 0 0 0 40v20H184v-20a20 20 0 0 0 0-40Z" fill="url(#gold)"/>
+  <path d="M214 471v66m472-66v66" stroke="#714831" stroke-dasharray="4 5" stroke-width="2"/>
+  <text x="450" y="514" fill="#251925" font-family="sans-serif" font-size="25" font-weight="900" letter-spacing="1.8" text-anchor="middle">FRONT STAGE + SOMBRERO</text>
 </svg>

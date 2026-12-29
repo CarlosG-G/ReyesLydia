@@ -60,5 +60,11 @@ export const treeOrnaments: readonly TreeOrnament[] = [
 export const hiddenStarIds = ['moments', 'tree', 'fireplace'] as const
 export type HiddenStarId = (typeof hiddenStarIds)[number]
 
+export const hiddenStarWishReplies = [
+  'No, no te voy a comprar un iPhone…',
+  'No insistas, que no va a caer…',
+  '¿No puedes pedir algo más barato?',
+] as const
+
 export const hiddenStarsSecret =
   'Has encontrado las tres estrellas que guiaron a los Reyes. La última pista: el mejor regalo empieza cuando termines el quiz.'

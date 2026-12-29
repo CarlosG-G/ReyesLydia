@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="intro-open">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -9,9 +9,29 @@
       name="description"
       content="Una pequeña historia de recuerdos y sorpresas, hecha con cariño para Lydia."
     />
+    <style>
+      html,
+      body {
+        background: #07060b;
+      }
+      .intro-open,
+      .intro-open body {
+        overflow: hidden;
+      }
+      #boot-cover {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background:
+          radial-gradient(ellipse 60% 45% at 50% 48%, rgb(120 72 14 / 0.35), transparent 70%),
+          radial-gradient(ellipse at 50% 120%, #1b1430 0%, transparent 60%),
+          #07060b;
+      }
+    </style>
     <title>Nuestro pequeño universo</title>
   </head>
   <body>
+    <div id="boot-cover" aria-hidden="true"></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

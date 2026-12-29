@@ -1,0 +1,188 @@
+.photo-gallery {
+  position: relative;
+  width: min(100% - 3rem, 66rem);
+  margin: 0 auto;
+  padding: 3.5rem 0 2.5rem;
+  color: #fbf4e9;
+}
+
+.photo-gallery__header {
+  max-width: 38rem;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.photo-gallery__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.8rem;
+  color: #e6ca9a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.photo-gallery__header h2 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.photo-gallery__intro,
+.photo-gallery__empty {
+  margin: 0.9rem 0 0;
+  color: rgb(247 240 229 / 72%);
+  line-height: 1.6;
+}
+
+.photo-gallery__empty {
+  padding: 2rem 1rem;
+  border: 1px dashed rgb(230 202 154 / 35%);
+  border-radius: 1rem;
+  text-align: center;
+}
+
+.photo-gallery__wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+  gap: 2.4rem 1.8rem;
+  margin: 0;
+  padding: 2.2rem 1.6rem 2.6rem;
+  border-radius: 1.2rem;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgb(255 220 150 / 18%), transparent 60%),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 1.5%) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #2b2226, #1d191d);
+  box-shadow: inset 0 0 3rem rgb(0 0 0 / 45%);
+  list-style: none;
+}
+
+.photo-gallery__item {
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+}
+
+.photo-gallery__frame {
+  position: relative;
+  width: 100%;
+  padding: 0.7rem;
+  border: 0;
+  border-radius: 0.2rem;
+  background: linear-gradient(145deg, #d9b36c, #8a6326 45%, #e8c98a 70%, #7a5622);
+  box-shadow:
+    0 1.2rem 2rem rgb(0 0 0 / 55%),
+    inset 0 0 0 2px rgb(255 240 200 / 35%);
+  cursor: zoom-in;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.photo-gallery__frame::before {
+  position: absolute;
+  top: -2.2rem;
+  left: 50%;
+  width: 6rem;
+  height: 2.2rem;
+  margin-left: -3rem;
+  background: radial-gradient(ellipse at 50% 0%, rgb(255 230 170 / 35%), transparent 70%);
+  content: '';
+  pointer-events: none;
+}
+
+.photo-gallery__frame:hover,
+.photo-gallery__frame:focus-visible {
+  box-shadow:
+    0 1.6rem 2.6rem rgb(0 0 0 / 60%),
+    0 0 1.8rem rgb(244 210 122 / 30%),
+    inset 0 0 0 2px rgb(255 240 200 / 45%);
+  transform: rotate(0deg) scale(1.04);
+}
+
+.photo-gallery__frame:focus-visible {
+  outline: 2px solid #f4d27a;
+  outline-offset: 4px;
+}
+
+.photo-gallery__mat {
+  display: block;
+  padding: 0.65rem;
+  background: #f6efe2;
+  box-shadow: inset 0 0 0.4rem rgb(0 0 0 / 30%);
+}
+
+.photo-gallery__mat .framed-photo {
+  aspect-ratio: 4 / 5;
+}
+
+/* Horizontal photos hang in a horizontal frame so nobody gets cropped out. */
+.photo-gallery__item--landscape {
+  align-self: center;
+}
+
+.photo-gallery__item--landscape .photo-gallery__mat .framed-photo {
+  aspect-ratio: auto;
+}
+
+.photo-gallery__item--landscape .photo-gallery__mat .framed-photo > img {
+  height: auto;
+}
+
+.photo-gallery__plaque {
+  display: grid;
+  gap: 0.15rem;
+  max-width: 90%;
+  margin: 0;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.2rem;
+  background: linear-gradient(180deg, #e9d3a2, #b99256);
+  box-shadow: 0 0.3rem 0.6rem rgb(0 0 0 / 40%);
+  color: #2b2016;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.photo-gallery__plaque span {
+  font-family: system-ui, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  opacity: 0.7;
+}
+
+@media (max-width: 560px) {
+  .photo-gallery {
+    width: calc(100% - 2rem);
+  }
+
+  .photo-gallery__wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem 0.9rem;
+    padding: 1.6rem 0.8rem 2rem;
+  }
+
+  .photo-gallery__frame {
+    padding: 0.4rem;
+  }
+
+  .photo-gallery__mat {
+    padding: 0.35rem;
+  }
+
+  .photo-gallery__plaque {
+    max-width: 100%;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.76rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-gallery__frame {
+    transition: none;
+  }
+}

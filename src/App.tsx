@@ -1,27 +1,76 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, Gift, Heart, Sparkles } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import {
   ChristmasLights,
+  ChristmasMusic,
   HiddenStar,
   HiddenStarsProgress,
   MagicCursor,
   MemoryTree,
   SoundToggle,
+  StarWishPopup,
   WishFireplace,
 } from './components/ChristmasMagic'
 import { playChime, readStoredList, writeStoredList } from './lib/christmasEffects'
 import GiftSelection from './components/GiftSelection'
-import ReyesBailando from './components/ReyesBailando'
+import OurStory from './components/OurStory'
+import PhotoGallery from './components/PhotoGallery'
+import FestiveLights from './components/FestiveLights'
+import PhotoLightbox from './components/PhotoLightbox'
+import RoyalCaravan from './components/RoyalCaravan'
+import { memories } from './content/memories'
 import TravelQuiz from './components/TravelQuiz'
 import { hiddenStarIds, type HiddenStarId } from './content/christmas'
+import christmasTree from './assets/christmas-tree.svg'
 import './App.css'
 
 const stars = Array.from({ length: 18 }, (_, index) => index)
 const snowflakes = Array.from({ length: 34 }, (_, index) => index)
 const starsStorageKey = 'reyes-lydia:hidden-stars'
 
+const loveBurstDurationMs = 6500
+const heartPath =
+  'M100 178C56 146 14 112 14 66 14 36 37 14 64 14c16 0 29 8 36 21 7-13 20-21 36-21 27 0 50 22 50 52 0 46-42 80-86 112z'
+
+function LoveHeartHalf({ side }: { side: 'left' | 'right' }) {
+  return (
+    <div className={`love-burst__half love-burst__half--${side}`}>
+      <svg viewBox="0 0 200 192" role="presentation" focusable="false">
+        <defs>
+          <radialGradient id={`love-heart-${side}`} cx="38%" cy="30%" r="80%">
+            <stop offset="0" stopColor="#ff6b7d" />
+            <stop offset="0.55" stopColor="#e0213f" />
+            <stop offset="1" stopColor="#8e0f24" />
+          </radialGradient>
+        </defs>
+        <path d={heartPath} fill={`url(#love-heart-${side})`} />
+        <path d="M52 40q-20 6-22 30" fill="none" stroke="#ffc2ca" strokeWidth="6" strokeLinecap="round" opacity="0.55" />
+      </svg>
+    </div>
+  )
+}
+
+function LoveBurst() {
+  return (
+    <div className="love-burst" role="status" data-love-burst>
+      <div className="love-burst__stage">
+        <p className="love-burst__message">
+          <span className="love-burst__title">Te quiero</span>
+          <span className="love-burst__subtitle">Lydia, eres mi regalo favorito de cada día</span>
+        </p>
+        <div className="love-burst__heart" aria-hidden="true">
+          <LoveHeartHalf side="left" />
+          <LoveHeartHalf side="right" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function WinterMagic() {
+  const prefersReducedMotion = useReducedMotion()
+
   return (
     <div className="winter-magic" aria-hidden="true">
       <div className="winter-magic__snow">
@@ -35,18 +84,11 @@ function WinterMagic() {
               animationDuration: `${12 + (flake % 9)}s`,
             }}
           >
-            ❄
+            ?
           </span>
         ))}
       </div>
-      <div className="winter-magic__caravan">
-        <img
-          src="/assets/animacion/reyes-magos.png"
-          alt=""
-          aria-hidden="true"
-          draggable={false}
-        />
-      </div>
+      {prefersReducedMotion ? null : <RoyalCaravan />}
     </div>
   )
 }
@@ -55,24 +97,48 @@ function App() {
   const [showQuiz, setShowQuiz] = useState(false)
   const [showGiftSelection, setShowGiftSelection] = useState(false)
   const [lightsOn, setLightsOn] = useState(false)
-  const [soundOn, setSoundOn] = useState(false)
+  const [lightsDark, setLightsDark] = useState(false)
+  const [introComplete, setIntroComplete] = useState(false)
+  const [soundOn, setSoundOn] = useState(true)
   const [foundStars, setFoundStars] = useState<string[]>(() =>
     readStoredList(starsStorageKey).filter((id) =>
       (hiddenStarIds as readonly string[]).includes(id),
     ),
   )
   const prefersReducedMotion = useReducedMotion()
+  const focusWelcomeOnReturn = useRef(false)
+  const [liked, setLiked] = useState(false)
+  const [loveBurst, setLoveBurst] = useState<number | null>(null)
+  const loveTimer = useRef<number | undefined>(undefined)
+
+  const focusWelcomeHeading = useCallback((heading: HTMLHeadingElement | null) => {
+    if (heading && focusWelcomeOnReturn.current) {
+      focusWelcomeOnReturn.current = false
+      heading.focus()
+    }
+  }, [])
+
+  const returnToWelcome = () => {
+    focusWelcomeOnReturn.current = true
+    setShowGiftSelection(false)
+    setShowQuiz(false)
+  }
+
+  const [starWish, setStarWish] = useState<{ order: number; key: number } | null>(null)
+  const closeStarWish = useCallback(() => setStarWish(null), [])
 
   const findStar = (id: HiddenStarId) => {
     if (foundStars.includes(id)) return
     const next = [...foundStars, id]
     setFoundStars(next)
     writeStoredList(starsStorageKey, next)
+    setStarWish({ order: next.length, key: Date.now() })
     playChime(soundOn, 1.25)
   }
 
   const toggleLights = () => {
-    setLightsOn((on) => !on)
+    setLightsDark(lightsOn)
+    setLightsOn(!lightsOn)
     playChime(soundOn, 0.9)
   }
 
@@ -82,10 +148,25 @@ function App() {
     playChime(next)
   }
 
+  const sendLove = () => {
+    setLiked(true)
+    setLoveBurst(Date.now())
+    playChime(soundOn, 1.1)
+    window.clearTimeout(loveTimer.current)
+    loveTimer.current = window.setTimeout(() => setLoveBurst(null), loveBurstDurationMs)
+  }
+
+  useEffect(() => () => window.clearTimeout(loveTimer.current), [])
+
   return (
     <main
-      className={`experience relative isolate flex min-h-[100svh] flex-col${lightsOn ? ' experience--lit' : ''}`}
+      className={`experience${lightsOn ? ' experience--lit' : ''}${lightsDark ? ' experience--dark' : ''}${introComplete ? '' : ' experience--intro'}`}
     >
+      <div
+        className="experience__christmas-backdrop"
+        aria-hidden="true"
+        onAnimationEnd={() => setIntroComplete(true)}
+      />
       <div className="experience__glow experience__glow--left" aria-hidden="true" />
       <div className="experience__glow experience__glow--right" aria-hidden="true" />
       <div className="starfield" aria-hidden="true">
@@ -95,32 +176,45 @@ function App() {
       </div>
       <WinterMagic />
       <MagicCursor />
+      <FestiveLights on={lightsOn} dark={lightsDark} />
       <SoundToggle enabled={soundOn} onToggle={toggleSound} />
+      {loveBurst !== null ? <LoveBurst key={loveBurst} /> : null}
 
       <header className="masthead">
         <div className="brand">
-          <Heart size={15} strokeWidth={1.6} aria-hidden="true" />
+          <button
+            className={`brand__like${liked ? ' brand__like--on' : ''}`}
+            type="button"
+            aria-label="Me gusta"
+            aria-pressed={liked}
+            onClick={sendLove}
+          >
+            <Heart size={15} strokeWidth={1.6} aria-hidden="true" />
+          </button>
           <span>NUESTRO PEQUEÑO UNIVERSO</span>
         </div>
-        <span className="season">REYES <span aria-hidden="true">·</span> 2027</span>
+        <div className="masthead__details">
+          <span className="season">REYES <span aria-hidden="true">·</span> 2027</span>
+          <div className="masthead__names">
+            <button className="masthead__name" type="button" data-firework-show>Carles</button>
+            <span aria-hidden="true">&amp;</span>
+            <button className="masthead__name" type="button" data-firework-show>Lydia</button>
+          </div>
+        </div>
       </header>
+      <ChristmasMusic muted={!soundOn} />
 
       <AnimatePresence mode="wait" initial={false}>
         {showGiftSelection ? (
           <motion.div
             key="gifts"
-            className="gift-screen min-h-0 w-full flex-1 overflow-y-auto"
+            className="gift-screen"
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.3 }}
           >
-            <GiftSelection
-              onBack={() => {
-                setShowGiftSelection(false)
-                setShowQuiz(false)
-              }}
-            />
+            <GiftSelection onBack={returnToWelcome} />
           </motion.div>
         ) : showQuiz ? (
           <motion.div
@@ -132,7 +226,7 @@ function App() {
             transition={{ duration: prefersReducedMotion ? 0 : 0.3 }}
           >
             <TravelQuiz
-              onExit={() => setShowQuiz(false)}
+              onExit={returnToWelcome}
               onRedeem={() => setShowGiftSelection(true)}
             />
           </motion.div>
@@ -168,7 +262,7 @@ function App() {
                 </motion.div>
 
                 <p className="welcome__pretitle">LYDIA, ESTE AÑO...</p>
-                <h1 id="welcome-title">
+                <h1 id="welcome-title" ref={focusWelcomeHeading} tabIndex={-1}>
                   Los Reyes han preparado
                   <br />
                   algo <em>diferente.</em>
@@ -189,6 +283,10 @@ function App() {
                 </p>
               </div>
             </section>
+
+            <div className="welcome__christmas-tree" aria-hidden="true">
+              <img src={christmasTree} alt="" width="230" height="310" />
+            </div>
 
             <section
               className="welcome__moments"
@@ -242,6 +340,10 @@ function App() {
               </div>
             </section>
 
+            <OurStory />
+
+            <PhotoGallery photos={memories} />
+
             <section className="welcome__magic-section" aria-labelledby="memory-tree-title">
               <HiddenStar id="tree" found={foundStars.includes('tree')} onFind={findStar} />
               <p className="welcome-section__eyebrow">EL ÁRBOL DE LOS RECUERDOS</p>
@@ -259,10 +361,10 @@ function App() {
               </div>
               <div>
                 <p className="welcome-section__eyebrow">UN DESEO DE REYES</p>
-                <h2 id="welcome-wish-title">Que esta noche se quede contigo</h2>
+                <h2 id="welcome-wish-title">Qué bonito todo lo que nos queda por vivir</h2>
                 <p>
-                  No hace falta correr. Disfruta cada pista, cada recuerdo y cada pequeño detalle.
-                  Esta historia está hecha pensando en ti.
+                  Este año ha estado repleto de aventuras que hemos vivido juntos. Ojalá el próximo
+                  nos traiga muchas más y sea aún mejor.
                 </p>
               </div>
             </section>
@@ -277,8 +379,9 @@ function App() {
             </section>
 
             <HiddenStarsProgress found={foundStars.length} total={hiddenStarIds.length} />
-
-            <ReyesBailando />
+            {starWish ? (
+              <StarWishPopup key={starWish.key} order={starWish.order} onClose={closeStarWish} />
+            ) : null}
 
             <section
               className="welcome__finale"
@@ -308,6 +411,7 @@ function App() {
         <span className="footnote__heart" aria-hidden="true">♥</span>
         <span>PARA COMPARTIR JUNTOS</span>
       </footer>
+      <PhotoLightbox />
     </main>
   )
 }

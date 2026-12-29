@@ -1,0 +1,116 @@
+.our-story {
+  width: min(100% - 3rem, 46rem);
+  margin: 0 auto;
+  padding: clamp(4rem, 9vw, 6.5rem) 0;
+  text-align: center;
+}
+
+.our-story h2 {
+  margin: 0;
+}
+
+.our-story__counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1.2rem 0 0;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgb(255 107 129 / 35%);
+  border-radius: 999px;
+  color: #ffd3da;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 1.4rem rgb(255 61 94 / 14%);
+}
+
+.our-story__counter svg {
+  color: #ff5a75;
+  fill: currentcolor;
+}
+
+.our-story__counter strong {
+  color: #fff0f2;
+  font-size: 1rem;
+}
+
+.our-story__chapters {
+  display: grid;
+  gap: 2.5rem;
+  margin: 2.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.our-story__chapter article {
+  position: relative;
+  padding: clamp(1.8rem, 5vw, 3rem) clamp(1.4rem, 5vw, 3.2rem);
+  border: 1px solid rgb(230 202 154 / 26%);
+  border-radius: 1.4rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(230 202 154 / 10%), transparent 60%),
+    linear-gradient(180deg, rgb(255 248 235 / 5%), rgb(255 248 235 / 2%));
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 25%);
+  text-align: left;
+}
+
+.our-story__chapter-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.our-story__chapter-header p {
+  margin: 0.9rem 0 0.35rem;
+  color: #e6ca9a;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.our-story__chapter-header h3 {
+  margin: 0;
+  color: #f7f0e5;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.our-story__ring {
+  display: inline-block;
+  width: 2.1rem;
+  aspect-ratio: 1;
+  border: 3px solid #e6ca9a;
+  border-radius: 50%;
+  box-shadow: 0 0 0.8rem rgb(230 202 154 / 55%), inset 0 0 0.4rem rgb(230 202 154 / 40%);
+}
+
+.our-story__text {
+  margin: 0 0 1.15rem;
+  color: rgb(247 240 229 / 84%);
+  font-size: clamp(1rem, 2.4vw, 1.08rem);
+  line-height: 1.85;
+}
+
+.our-story__text:first-of-type::first-letter {
+  float: left;
+  margin: 0.3rem 0.5rem 0 0;
+  color: #e6ca9a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 3.1rem;
+  font-style: italic;
+  line-height: 0.8;
+}
+
+.our-story__signature {
+  margin: 1.6rem 0 0;
+  color: #e6ca9a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  text-align: right;
+}
+
+.our-story__signature::before {
+  content: '— ';
+}
