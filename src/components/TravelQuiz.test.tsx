@@ -224,6 +224,24 @@ describe('TravelQuiz', () => {
     ).toBeInTheDocument()
   })
 
+  it('vibrates and cracks the screen on every retry tap', () => {
+    const vibrate = vi.fn(() => true)
+    Object.defineProperty(navigator, 'vibrate', { value: vibrate, configurable: true })
+    render(<TravelQuiz onExit={vi.fn()} onRedeem={vi.fn()} />)
+
+    fireEvent.click(screen.getByRole('button', { name: '4 viajes en avión' }))
+    const failureScreen = screen.getByRole('alertdialog')
+    for (let tap = 0; tap < 3; tap += 1) {
+      fireEvent.pointerDown(failureScreen, { button: 0 })
+      fireEvent.pointerUp(failureScreen, { button: 0 })
+    }
+    fireEvent.keyDown(failureScreen, { key: 'Enter' })
+
+    expect(vibrate).toHaveBeenCalledTimes(4)
+    expect(failureScreen.querySelectorAll('.travel-quiz__impact')).toHaveLength(4)
+    delete (navigator as { vibrate?: unknown }).vibrate
+  })
+
   it('calls onExit when the user returns from the quiz', async () => {
     const user = userEvent.setup()
     const onExit = vi.fn()

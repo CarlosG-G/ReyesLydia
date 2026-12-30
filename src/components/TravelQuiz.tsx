@@ -3,6 +3,7 @@ import type { KeyboardEvent } from 'react'
 import { ArrowLeft, ArrowRight, Plane, RotateCcw, Sparkles } from 'lucide-react'
 import { airTrips } from '../content/trips'
 import FramedPhoto from './FramedPhoto'
+import { hapticTap } from '../lib/haptics'
 import './TravelQuiz.css'
 
 const ANSWER_CHOICES = [3, 4, 2]
@@ -26,6 +27,19 @@ const GIFT_MEMORIES = [
 ]
 const RETRY_TAP_TARGET = 10
 const RETRY_WINDOW_MS = 3000
+const MAX_IMPACTS = 12
+// Shattered-glass impact: jagged rays from the hit point plus a broken inner ring.
+const IMPACT_RAYS =
+  'M0 0 6-14 4-27 10-46M0 0 15-6 28-3 47-12M0 0 13 9 21 22 38 31M0 0 2 15-5 29 0 48M0 0-12 10-24 14-41 27M0 0-14-2-29 4-48-3M0 0-8-12-20-20-30-37M10-46 18-40M28-3 34 6M21 22 30 18M-5 29-14 36M-24 14-27 25M-29 4-36-6M-20-20-11-28'
+const IMPACT_RING = 'M-8-3 0-9 9-4 10 5 2 10-7 7Z'
+
+interface Impact {
+  id: number
+  x: number
+  y: number
+  rotation: number
+  size: number
+}
 
 type QuizStage =
   | 'question'
@@ -49,6 +63,8 @@ function TravelQuiz({
   const [stage, setStage] = useState<QuizStage>('question')
   const [questionIndex, setQuestionIndex] = useState(0)
   const [retryTapCount, setRetryTapCount] = useState(0)
+  const [impacts, setImpacts] = useState<Impact[]>([])
+  const impactIdRef = useRef(0)
   const failureScreenRef = useRef<HTMLElement>(null)
   const stageHeadingRef = useRef<HTMLHeadingElement>(null)
   const retryTapCountRef = useRef(0)
@@ -86,6 +102,35 @@ function TravelQuiz({
     }
   }
 
+  const shatterAt = (xPercent: number, yPercent: number) => {
+    impactIdRef.current += 1
+    const impact: Impact = {
+      id: impactIdRef.current,
+      x: xPercent,
+      y: yPercent,
+      rotation: Math.round(Math.random() * 360),
+      size: 5.5 + Math.random() * 3,
+    }
+    setImpacts((current) => [...current, impact].slice(-MAX_IMPACTS))
+
+    const screen = failureScreenRef.current
+    if (!screen || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    const intensity = 3 + retryTapCountRef.current * 0.9
+    const offsets = [
+      [-1, 0.4, -1.5],
+      [0.9, -0.6, 1.2],
+      [-0.7, 0.8, -0.8],
+      [0.5, -0.3, 0.6],
+      [0, 0, 0],
+    ]
+    const keyframes = offsets.map(([x, y, r]) => ({
+      transform: `translate(${x * intensity}px, ${y * intensity}px) rotate(${r * 0.35}deg)`,
+    }))
+    for (const layer of screen.querySelectorAll<HTMLElement | SVGElement>('[data-shake]')) {
+      layer.animate?.(keyframes, { duration: 320, easing: 'cubic-bezier(.36,.07,.19,.97)' })
+    }
+  }
+
   const handleRetryTap = () => {
     if (retryTimerRef.current === null) {
       retryTimerRef.current = window.setTimeout(() => {
@@ -103,6 +148,7 @@ function TravelQuiz({
       clearRetryTimer()
       retryTapCountRef.current = 0
       setRetryTapCount(0)
+      setImpacts([])
       setStage('question')
     }
   }
@@ -121,6 +167,8 @@ function TravelQuiz({
     }
 
     event.preventDefault()
+    hapticTap(event.currentTarget)
+    shatterAt(20 + Math.random() * 60, 15 + Math.random() * 70)
     handleRetryTap()
   }
 
@@ -175,13 +223,25 @@ function TravelQuiz({
           tabIndex={0}
           onPointerDown={(event) => {
             if (event.button === 0) {
+              const rect = event.currentTarget.getBoundingClientRect()
+              shatterAt(
+                rect.width ? ((event.clientX - rect.left) / rect.width) * 100 : 50,
+                rect.height ? ((event.clientY - rect.top) / rect.height) * 100 : 50,
+              )
               handleRetryTap()
+            }
+          }}
+          onPointerUp={(event) => {
+            // pointerup (not pointerdown) grants user activation on touch, which haptics require.
+            if (event.button === 0) {
+              hapticTap(event.currentTarget)
             }
           }}
           onKeyDown={handleFailureKeyDown}
         >
           <svg
             className="travel-quiz__cracks"
+            data-shake
             viewBox="0 0 400 800"
             preserveAspectRatio="none"
             aria-hidden="true"
@@ -191,7 +251,27 @@ function TravelQuiz({
             <path d="m224 143 31 50-42 34m-69 100 48 16-6 55m-49 93 35-5 24 48m-52 82 47-8 9 37" />
           </svg>
 
-          <div className="travel-quiz__failure-content">
+          <div className="travel-quiz__impacts" data-shake aria-hidden="true">
+            {impacts.map((impact) => (
+              <span
+                key={impact.id}
+                className="travel-quiz__impact"
+                style={{
+                  left: `${impact.x}%`,
+                  top: `${impact.y}%`,
+                  width: `${impact.size}rem`,
+                  transform: `translate(-50%, -50%) rotate(${impact.rotation}deg)`,
+                }}
+              >
+                <svg viewBox="-50 -50 100 100">
+                  <path d={IMPACT_RAYS} />
+                  <path className="travel-quiz__impact-ring" d={IMPACT_RING} />
+                </svg>
+              </span>
+            ))}
+          </div>
+
+          <div className="travel-quiz__failure-content" data-shake>
             <span className="travel-quiz__failure-icon" aria-hidden="true">
               <Plane size={24} strokeWidth={1.5} />
             </span>
