@@ -18,6 +18,7 @@ import {
   readStoredList,
   writeStoredList,
 } from './lib/christmasEffects'
+import { setSfxEnabled, sfx } from './lib/sfx'
 import GiftSelection from './components/GiftSelection'
 import OurStory from './components/OurStory'
 import PhotoGallery from './components/PhotoGallery'
@@ -131,6 +132,7 @@ function App() {
 
   const returnToWelcome = () => {
     focusWelcomeOnReturn.current = true
+    sfx.whooshBack()
     setShowGiftSelection(false)
     setShowQuiz(false)
   }
@@ -153,24 +155,27 @@ function App() {
   const toggleLights = () => {
     setLightsDark(lightsOn)
     setLightsOn(!lightsOn)
-    playChime(soundOn, 0.9)
+    if (lightsOn) sfx.lightsOff()
+    else sfx.lightsOn()
   }
 
   const toggleSound = () => {
     const next = !soundOn
     setSoundOn(next)
+    setSfxEnabled(next)
     playChime(next)
   }
 
   const sendLove = () => {
     setLiked(true)
     setLoveBurst(Date.now())
-    playChime(soundOn, 1.1)
+    sfx.love()
     window.clearTimeout(loveTimer.current)
     loveTimer.current = window.setTimeout(() => setLoveBurst(null), loveBurstDurationMs)
   }
 
   useEffect(() => () => window.clearTimeout(loveTimer.current), [])
+  useEffect(() => setSfxEnabled(soundOn), [soundOn])
 
   return (
     <main
@@ -246,7 +251,10 @@ function App() {
           >
             <TravelQuiz
               onExit={returnToWelcome}
-              onRedeem={() => setShowGiftSelection(true)}
+              onRedeem={() => {
+                sfx.whoosh()
+                setShowGiftSelection(true)
+              }}
               extraPrizeUnlocked={hiddenStarIds.every((id) => foundStars.includes(id))}
             />
           </motion.div>
@@ -432,7 +440,10 @@ function App() {
               <motion.button
                 className="welcome__button"
                 type="button"
-                onClick={() => setShowQuiz(true)}
+                onClick={() => {
+                  sfx.whoosh()
+                  setShowQuiz(true)
+                }}
                 whileHover={prefersReducedMotion ? undefined : { y: -3, scale: 1.025 }}
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
               >

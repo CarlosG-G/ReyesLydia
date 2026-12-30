@@ -1,3 +1,5 @@
+import { getAudio, tone } from './sfx'
+
 export function readStoredList(key: string): string[] {
   try {
     const value: unknown = JSON.parse(window.localStorage.getItem(key) ?? '[]')
@@ -15,49 +17,17 @@ export function writeStoredList(key: string, value: readonly string[]) {
   }
 }
 
-let audioContext: AudioContext | undefined
-
 export function playChime(enabled: boolean, pitch = 1) {
-  if (!enabled || typeof window.AudioContext === 'undefined') return
-
-  audioContext ??= new window.AudioContext()
-  const now = audioContext.currentTime
+  const audio = enabled ? getAudio(true) : null
+  if (!audio) return
   ;[880, 1320, 1760].forEach((frequency, index) => {
-    const oscillator = audioContext!.createOscillator()
-    const gain = audioContext!.createGain()
-    const start = now + index * 0.07
-    oscillator.type = 'sine'
-    oscillator.frequency.value = frequency * pitch
-    gain.gain.setValueAtTime(0.0001, start)
-    gain.gain.exponentialRampToValueAtTime(0.08, start + 0.02)
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.9)
-    oscillator.connect(gain).connect(audioContext!.destination)
-    oscillator.start(start)
-    oscillator.stop(start + 1)
+    tone(audio, frequency * pitch, index * 0.07, 0.9, { volume: 0.08, attack: 0.02 })
   })
 }
 
 export function playStarPickup(enabled: boolean) {
-  if (!enabled || typeof window.AudioContext === 'undefined') return
-
-  audioContext ??= new window.AudioContext()
-  const now = audioContext.currentTime
-  const notes = [
-    { frequency: 740, start: 0, duration: 0.1 },
-    { frequency: 1110, start: 0.075, duration: 0.16 },
-  ]
-
-  notes.forEach(({ frequency, start, duration }) => {
-    const oscillator = audioContext!.createOscillator()
-    const gain = audioContext!.createGain()
-    const noteStart = now + start
-    oscillator.type = 'triangle'
-    oscillator.frequency.value = frequency
-    gain.gain.setValueAtTime(0.0001, noteStart)
-    gain.gain.exponentialRampToValueAtTime(0.075, noteStart + 0.01)
-    gain.gain.exponentialRampToValueAtTime(0.0001, noteStart + duration)
-    oscillator.connect(gain).connect(audioContext!.destination)
-    oscillator.start(noteStart)
-    oscillator.stop(noteStart + duration + 0.01)
-  })
+  const audio = enabled ? getAudio(true) : null
+  if (!audio) return
+  tone(audio, 740, 0, 0.1, { type: 'triangle', volume: 0.075 })
+  tone(audio, 1110, 0.075, 0.16, { type: 'triangle', volume: 0.075 })
 }

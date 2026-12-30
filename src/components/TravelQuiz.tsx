@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Plane, RotateCcw, Sparkles } from 'lucide-react'
 import { airTrips } from '../content/trips'
 import FramedPhoto from './FramedPhoto'
 import { hapticTap } from '../lib/haptics'
+import { sfx } from '../lib/sfx'
 import './TravelQuiz.css'
 
 const ANSWER_CHOICES = [3, 4, 2]
@@ -112,6 +113,7 @@ function TravelQuiz({
       size: 5.5 + Math.random() * 3,
     }
     setImpacts((current) => [...current, impact].slice(-MAX_IMPACTS))
+    sfx.glassCrack(retryTapCountRef.current + 1)
 
     const screen = failureScreenRef.current
     if (!screen || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
@@ -149,6 +151,7 @@ function TravelQuiz({
       retryTapCountRef.current = 0
       setRetryTapCount(0)
       setImpacts([])
+      sfx.quizRecover()
       setStage('question')
     }
   }
@@ -183,6 +186,8 @@ function TravelQuiz({
             : TRAIN_ANSWER
 
     if (answer === correctAnswer) {
+      if (questionIndex === 3) sfx.quizPrize()
+      else sfx.quizCorrect()
       setStage(
         questionIndex === 0
           ? 'trips'
@@ -197,15 +202,18 @@ function TravelQuiz({
 
     retryTapCountRef.current = 0
     setRetryTapCount(0)
+    sfx.quizWrong()
     setStage('failure')
   }
 
   const handleNextQuestion = () => {
+    sfx.whoosh()
     setQuestionIndex((index) => index + 1)
     setStage('question')
   }
 
   const handleRestart = () => {
+    sfx.whooshBack()
     setQuestionIndex(0)
     setStage('question')
   }

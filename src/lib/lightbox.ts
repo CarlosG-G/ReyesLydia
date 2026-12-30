@@ -1,3 +1,5 @@
+import { sfx } from './sfx'
+
 export interface LightboxPhoto {
   src: string
   alt: string
@@ -27,12 +29,14 @@ export function openLightbox(photos: readonly LightboxPhoto[], index = 0) {
   if (photos.length === 0) return
   openCount += 1
   state = { photos, index, openId: openCount }
+  sfx.shutter()
   emit()
 }
 
 export function closeLightbox() {
   if (!state) return
   state = null
+  sfx.whooshBack()
   emit()
 }
 
@@ -40,5 +44,6 @@ export function step(delta: number) {
   if (!state) return
   const total = state.photos.length
   state = { ...state, index: (state.index + delta + total) % total }
+  sfx.pageSwipe(delta)
   emit()
 }

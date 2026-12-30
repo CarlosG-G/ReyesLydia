@@ -1,5 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { createChromaKeyRenderer, type ChromaKeyRenderer } from '../lib/chromaKey'
+import { sfx } from '../lib/sfx'
 import { royalKings } from '../content/kings'
 import './RoyalCaravan.css'
 
@@ -120,6 +121,7 @@ export default function RoyalCaravan() {
       if (!king || !video || !canvas || !visible || runners.some((r) => r.mode === 'dance')) return
 
       runner.mode = 'dance'
+      sfx.kingsDance()
       king.dataset.dancing = 'true'
       king.classList.add('is-dancing')
 

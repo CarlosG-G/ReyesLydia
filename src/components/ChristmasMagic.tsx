@@ -9,6 +9,7 @@ import {
   type HiddenStarId,
 } from '../content/christmas'
 import { playChime } from '../lib/christmasEffects'
+import { sfx } from '../lib/sfx'
 import './ChristmasMagic.css'
 
 const maxWishLength = 140
@@ -196,6 +197,7 @@ export function MagicCursor() {
           show.append(burst)
         })
         fireworks.append(show)
+        sfx.fireworkShow(showCenters.length)
         window.setTimeout(() => show.remove(), 2000)
       } else {
         const { left, top, width, height } = control.getBoundingClientRect()
@@ -203,6 +205,7 @@ export function MagicCursor() {
         if (bursts.length >= 8) bursts[0].remove()
         const burst = createBurst(`${left + width / 2}px`, `${top + height / 2}px`)
         fireworks.append(burst)
+        sfx.sparklePop()
         window.setTimeout(() => burst.remove(), 700)
       }
     }
@@ -295,7 +298,11 @@ export function StarWishPopup({ order, onClose }: { order: number; onClose: () =
   const reply = hiddenStarWishReplies[Math.min(order, hiddenStarWishReplies.length) - 1]
 
   useEffect(() => {
-    const replyTimer = window.setTimeout(() => setPhase('reply'), starWishDelay)
+    sfx.starWish()
+    const replyTimer = window.setTimeout(() => {
+      setPhase('reply')
+      sfx.starAway()
+    }, starWishDelay)
     const closeTimer = window.setTimeout(onClose, starWishDelay + starReplyDuration)
     return () => {
       window.clearTimeout(replyTimer)
@@ -411,7 +418,7 @@ export function MemoryTree({ soundOn }: { soundOn: boolean }) {
   const openOrnament = (id: string, index: number) => {
     setActiveId(id)
     setOpenedIds((current) => (current.includes(id) ? current : [...current, id]))
-    playChime(soundOn, 1 + index * 0.08)
+    if (soundOn) sfx.ornament(index)
   }
 
   return (
@@ -532,6 +539,7 @@ export function WishFireplace({ soundOn }: { soundOn: boolean }) {
     const timer = window.setTimeout(() => {
       setBurning(null)
       setShowReply(true)
+      sfx.wishGranted()
     }, wishFlightMs)
     return () => window.clearTimeout(timer)
   }, [burning])
@@ -550,11 +558,12 @@ export function WishFireplace({ soundOn }: { soundOn: boolean }) {
         y: (top + height * 0.75) / window.innerHeight * 100,
       })
       setShowReply(false)
+      if (soundOn) sfx.fireWish(wishFlightMs)
     } else {
       setShowReply(true)
+      playChime(soundOn, 0.75)
     }
     setWish('')
-    playChime(soundOn, 0.75)
   }
 
   return (

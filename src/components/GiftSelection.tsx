@@ -4,6 +4,7 @@ import { ArrowLeft, Gift, Link2, LockKeyhole, Sparkles } from 'lucide-react'
 import { gifts, hiddenStarsGift, type GiftItem } from '../content/gifts'
 import { giftPageStarId, giftUnlockStarIds, type HiddenStarId } from '../content/christmas'
 import { HiddenStar } from './ChristmasMagic'
+import { sfx } from '../lib/sfx'
 import './GiftSelection.css'
 
 interface GiftSelectionProps {
@@ -90,6 +91,7 @@ function GiftScratchCard({
     if (nextProgress >= SCRATCH_THRESHOLD && !openedRef.current) {
       openedRef.current = true
       setIsRevealed(true)
+      sfx.giftReveal()
       onOpen(gift.id)
     }
   }
@@ -98,6 +100,7 @@ function GiftScratchCard({
     const nextPath = `${pathRef.current} M ${start.x} ${start.y} L ${end.x} ${end.y}`
     pathRef.current = nextPath
     setScratchPath(nextPath)
+    sfx.scratch()
     markScratch(start, end)
   }
 
@@ -283,10 +286,14 @@ function LockedBonusCard({
       tabIndex={0}
       aria-disabled="true"
       aria-label={`Premio extra bloqueado. ${starsFound} de ${totalStars} estrellas encontradas.`}
-      onClick={() => setShowLockedMessage(true)}
+      onClick={() => {
+        sfx.lockedRattle()
+        setShowLockedMessage(true)
+      }}
       onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault()
+          sfx.lockedRattle()
           setShowLockedMessage(true)
         }
       }}
@@ -336,6 +343,15 @@ function GiftSelection({ onBack, foundStars, starsGlow, onFindStar }: GiftSelect
   const starsFound = giftUnlockStarIds.filter((id) => foundStars.includes(id)).length
   const extraGiftUnlocked = starsFound === giftUnlockStarIds.length
   const availableGifts = extraGiftUnlocked ? [...gifts, hiddenStarsGift] : gifts
+  const previousStarsRef = useRef(starsFound)
+
+  useEffect(() => {
+    if (starsFound > previousStarsRef.current) {
+      if (extraGiftUnlocked) sfx.unlockAll()
+      else sfx.chainBreak()
+    }
+    previousStarsRef.current = starsFound
+  }, [starsFound, extraGiftUnlocked])
 
   useEffect(() => {
     headingRef.current?.focus()

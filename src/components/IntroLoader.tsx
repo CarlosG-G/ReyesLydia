@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { Crown, Sparkles } from 'lucide-react'
 import { useReducedMotion } from 'motion/react'
 import { preloadAssets } from '../lib/preloadAssets'
+import { sfx } from '../lib/sfx'
 import './IntroLoader.css'
 
 export const contractCookieName = 'reyeslydia_contrato'
@@ -126,6 +127,7 @@ export default function IntroLoader() {
   if (closed) return null
 
   const skip = () => {
+    sfx.whoosh()
     setSkipped(true)
     setTrailerDone(true)
   }
@@ -133,6 +135,7 @@ export default function IntroLoader() {
   const enter = () => {
     if (!returning) acceptContract()
     startMusic()
+    sfx.introEnter()
     setLeaving(true)
     leaveTimer.current = window.setTimeout(
       () => setClosed(true),
