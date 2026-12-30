@@ -10,7 +10,7 @@ describe('OurStory', () => {
     const chapter = screen.getByRole('article', { name: 'Donde empezó todo' })
     expect(chapter).toHaveTextContent('aquella chica que encontré en Grepolis')
     expect(chapter).toHaveTextContent('Solo sé qué clase de hombre quiero ser.')
-    expect(chapter).toHaveTextContent('Carles')
+    expect(chapter).toHaveTextContent('Carlos')
   })
 
   it('counts calendar days from 26 September 2017', () => {

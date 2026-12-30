@@ -112,12 +112,12 @@ describe('TravelQuiz', () => {
         name: '¡Enhorabuena, has desbloqueado el regalo!',
       }),
     ).toBeInTheDocument()
-    expect(screen.getAllByRole('article')).toHaveLength(3)
+    expect(screen.getAllByRole('article')).toHaveLength(2)
     expect(
-      screen.getByRole('img', {
+      screen.queryByRole('img', {
         name: 'Lidia con cara de dormida sentada en el tren rumbo a Poznań',
       }),
-    ).toHaveAttribute('src', '/assets/trips/praga-tren.jpg')
+    ).not.toBeInTheDocument()
     expect(
       screen.getByRole('img', {
         name: 'Carlos y Lidia haciéndose una foto en el espejo del tren en Polonia',

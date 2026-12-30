@@ -12,12 +12,6 @@ const TRAIN_ANSWER = 'Poznań'
 const TRAIN_ANSWER_CHOICES = ['Wrocław', 'Cracovia', TRAIN_ANSWER, 'Varsovia']
 const GIFT_MEMORIES = [
   {
-    title: 'Rumbo a Poznań',
-    src: '/assets/trips/praga-tren.jpg',
-    alt: 'Lidia con cara de dormida sentada en el tren rumbo a Poznań',
-    caption: 'Medio dormida, pero rumbo a Poznań.',
-  },
-  {
     title: 'Los dos en el tren',
     src: '/assets/trips/polonia-tren-espejo.jpg',
     alt: 'Carlos y Lidia haciéndose una foto en el espejo del tren en Polonia',
@@ -44,9 +38,14 @@ type QuizStage =
 interface TravelQuizProps {
   onExit: () => void
   onRedeem: () => void
+  extraPrizeUnlocked?: boolean
 }
 
-function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
+function TravelQuiz({
+  onExit,
+  onRedeem,
+  extraPrizeUnlocked = false,
+}: TravelQuizProps) {
   const [stage, setStage] = useState<QuizStage>('question')
   const [questionIndex, setQuestionIndex] = useState(0)
   const [retryTapCount, setRetryTapCount] = useState(0)
@@ -417,9 +416,9 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
                     ¡Enhorabuena, has desbloqueado el regalo!
                   </h1>
                   <p className="travel-quiz__hint">
-                    Un recuerdo de nuestro viaje a Poznań.
+                    Dos recuerdos de nuestro viaje a Poznań.
                   </p>
-                  <div className="travel-quiz__trips">
+                  <div className="travel-quiz__trips travel-quiz__trips--gift">
                     {GIFT_MEMORIES.map((memory, index) => (
                       <article
                         className="travel-quiz__trip"
@@ -441,6 +440,22 @@ function TravelQuiz({ onExit, onRedeem }: TravelQuizProps) {
                       </article>
                     ))}
                   </div>
+                  {extraPrizeUnlocked ? (
+                    <article
+                      className="travel-quiz__bonus"
+                      aria-labelledby="travel-quiz-bonus-title"
+                    >
+                      <span className="travel-quiz__bonus-icon" aria-hidden="true">
+                        <Sparkles size={24} strokeWidth={1.5} />
+                      </span>
+                      <p className="travel-quiz__eyebrow">PREMIO EXTRA EN CAMINO</p>
+                      <h2 id="travel-quiz-bonus-title">¡Has encontrado las tres estrellas!</h2>
+                      <p>
+                        Encuentra la última estrella al final de tus regalos para liberar el último
+                        candado de la tarjeta extra.
+                      </p>
+                    </article>
+                  ) : null}
                   <button
                     className="travel-quiz__redeem"
                     type="button"

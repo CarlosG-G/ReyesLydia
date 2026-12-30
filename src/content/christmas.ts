@@ -58,7 +58,9 @@ export const treeOrnaments: readonly TreeOrnament[] = [
 ]
 
 export const hiddenStarIds = ['moments', 'tree', 'fireplace'] as const
-export type HiddenStarId = (typeof hiddenStarIds)[number]
+export const giftPageStarId = 'gift-page' as const
+export const giftUnlockStarIds = [...hiddenStarIds, giftPageStarId] as const
+export type HiddenStarId = (typeof giftUnlockStarIds)[number]
 
 export const hiddenStarWishReplies = [
   'No, no te voy a comprar un iPhone…',

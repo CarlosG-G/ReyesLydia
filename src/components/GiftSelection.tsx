@@ -1,11 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import type { PointerEvent } from 'react'
-import { ArrowLeft, Gift, Sparkles } from 'lucide-react'
-import { gifts, type GiftItem } from '../content/gifts'
+import type { KeyboardEvent, PointerEvent } from 'react'
+import { ArrowLeft, Gift, Link2, LockKeyhole, Sparkles } from 'lucide-react'
+import { gifts, hiddenStarsGift, type GiftItem } from '../content/gifts'
+import { giftPageStarId, giftUnlockStarIds, type HiddenStarId } from '../content/christmas'
+import { HiddenStar } from './ChristmasMagic'
 import './GiftSelection.css'
 
 interface GiftSelectionProps {
   onBack: () => void
+  foundStars: readonly HiddenStarId[]
+  starsGlow: boolean
+  onFindStar: (id: HiddenStarId) => void
 }
 
 interface Point {
@@ -260,9 +265,77 @@ function GiftScratchCard({
   )
 }
 
-function GiftSelection({ onBack }: GiftSelectionProps) {
+function LockedBonusCard({
+  starsFound,
+  totalStars,
+}: {
+  starsFound: number
+  totalStars: number
+}) {
+  const chainLinks = Array.from({ length: 28 }, (_, index) => index)
+  const locksRemaining = totalStars - starsFound
+  const [showLockedMessage, setShowLockedMessage] = useState(false)
+
+  return (
+    <div
+      className="gift-card gift-card--locked"
+      role="button"
+      tabIndex={0}
+      aria-disabled="true"
+      aria-label={`Premio extra bloqueado. ${starsFound} de ${totalStars} estrellas encontradas.`}
+      onClick={() => setShowLockedMessage(true)}
+      onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          setShowLockedMessage(true)
+        }
+      }}
+    >
+      <div className="gift-card__picture gift-card__locked-picture" aria-hidden="true">
+        <div className="gift-card__locked-content">
+          <span className="gift-card__locked-eyebrow">PREMIO EXTRA</span>
+          <strong>Bloqueado</strong>
+          <span>{starsFound} de {totalStars} estrellas encontradas</span>
+        </div>
+        <div className="gift-card__chains">
+          {Array.from({ length: locksRemaining }, (_, chainIndex) => (
+            <div
+              className={`gift-card__chain gift-card__chain--${chainIndex % 2 === 0 ? 'first' : 'second'}`}
+              key={chainIndex}
+              style={{ top: `${((chainIndex + 1) / (locksRemaining + 1)) * 100}%` }}
+            >
+              {chainLinks.map((index) => (
+                <Link2 key={index} size={24} strokeWidth={2.5} />
+              ))}
+              <LockKeyhole
+                className="gift-card__chain-lock"
+                size={30}
+                strokeWidth={1.7}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="gift-card__footer">
+        <p className="gift-card__instruction">
+          Encuentra las estrellas escondidas para liberar un candado cada vez.
+        </p>
+        {showLockedMessage ? (
+          <p className="gift-card__locked-warning" role="alert">
+            Hay que encontrar todas las estrellas escondidas antes.
+          </p>
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
+function GiftSelection({ onBack, foundStars, starsGlow, onFindStar }: GiftSelectionProps) {
   const [openedGiftIds, setOpenedGiftIds] = useState<string[]>([])
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const starsFound = giftUnlockStarIds.filter((id) => foundStars.includes(id)).length
+  const extraGiftUnlocked = starsFound === giftUnlockStarIds.length
+  const availableGifts = extraGiftUnlocked ? [...gifts, hiddenStarsGift] : gifts
 
   useEffect(() => {
     headingRef.current?.focus()
@@ -282,7 +355,7 @@ function GiftSelection({ onBack }: GiftSelectionProps) {
           <span>Volver al inicio</span>
         </button>
         <p className="gift-selection__count">
-          {openedGiftIds.length} de {gifts.length} regalos descubiertos
+          {openedGiftIds.length} de {availableGifts.length} regalos descubiertos
         </p>
       </div>
       <header className="gift-selection__heading">
@@ -296,13 +369,13 @@ function GiftSelection({ onBack }: GiftSelectionProps) {
           Retira al menos el {SCRATCH_THRESHOLD}% del papel para abrir cada regalo.
         </p>
       </header>
-      {openedGiftIds.length === gifts.length && (
+      {openedGiftIds.length === availableGifts.length && (
         <p className="gift-selection__all-open" role="status">
           ¡Has descubierto todos tus regalos!
         </p>
       )}
       <div className="gift-selection__grid">
-        {gifts.map((gift, index) => (
+        {availableGifts.map((gift, index) => (
           <GiftScratchCard
             key={gift.id}
             gift={gift}
@@ -310,6 +383,20 @@ function GiftSelection({ onBack }: GiftSelectionProps) {
             onOpen={handleGiftOpen}
           />
         ))}
+        {!extraGiftUnlocked && (
+          <LockedBonusCard
+            starsFound={starsFound}
+            totalStars={giftUnlockStarIds.length}
+          />
+        )}
+      </div>
+      <div className="gift-selection__hidden-star-spot">
+        <HiddenStar
+          id={giftPageStarId}
+          found={foundStars.includes(giftPageStarId)}
+          glowing={starsGlow}
+          onFind={onFindStar}
+        />
       </div>
     </section>
   )

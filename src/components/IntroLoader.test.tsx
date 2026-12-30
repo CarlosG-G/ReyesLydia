@@ -29,7 +29,7 @@ describe('IntroLoader', () => {
     await finishTrailer()
 
     expect(screen.getByRole('heading', { name: 'Contrato de Reyes' })).toBeInTheDocument()
-    expect(screen.getByText(/© \d{4} Carles · Todos los derechos reservados/)).toBeInTheDocument()
+    expect(screen.getByText(/© \d{4} Carlos · Todos los derechos reservados/)).toBeInTheDocument()
     const accept = screen.getByRole('button', { name: 'Acepto las cookies y entro' })
     expect(accept).toHaveFocus()
 

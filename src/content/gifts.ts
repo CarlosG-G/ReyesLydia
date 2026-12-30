@@ -51,4 +51,14 @@ export const gifts: GiftItem[] = [
   },
 ]
 
+export const hiddenStarsGift: GiftItem = {
+  id: 'hidden-stars-openbank',
+  title: 'Tarjeta regalo Openbank',
+  description:
+    '¡Tienes 100 € para gastarte donde quieras! Es una tarjeta prepago de Openbank que he puesto a tu nombre.',
+  image: '/assets/gifts/openbank-prepaid-card.svg',
+  paperColor: '#293a58',
+  ribbonColor: '#f0d28b',
+}
+
 export const giftImages = gifts.map((gift) => gift.image)

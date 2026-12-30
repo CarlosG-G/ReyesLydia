@@ -12,7 +12,12 @@ import {
   StarWishPopup,
   WishFireplace,
 } from './components/ChristmasMagic'
-import { playChime, readStoredList, writeStoredList } from './lib/christmasEffects'
+import {
+  playChime,
+  playStarPickup,
+  readStoredList,
+  writeStoredList,
+} from './lib/christmasEffects'
 import GiftSelection from './components/GiftSelection'
 import OurStory from './components/OurStory'
 import PhotoGallery from './components/PhotoGallery'
@@ -21,13 +26,19 @@ import PhotoLightbox from './components/PhotoLightbox'
 import RoyalCaravan from './components/RoyalCaravan'
 import { memories } from './content/memories'
 import TravelQuiz from './components/TravelQuiz'
-import { hiddenStarIds, type HiddenStarId } from './content/christmas'
+import {
+  giftPageStarId,
+  giftUnlockStarIds,
+  hiddenStarIds,
+  type HiddenStarId,
+} from './content/christmas'
 import christmasTree from './assets/christmas-tree.svg'
 import './App.css'
 
 const stars = Array.from({ length: 18 }, (_, index) => index)
 const snowflakes = Array.from({ length: 34 }, (_, index) => index)
 const starsStorageKey = 'reyes-lydia:hidden-stars'
+const validStarIds: readonly string[] = giftUnlockStarIds
 
 const loveBurstDurationMs = 6500
 const heartPath =
@@ -100,9 +111,9 @@ function App() {
   const [lightsDark, setLightsDark] = useState(false)
   const [introComplete, setIntroComplete] = useState(false)
   const [soundOn, setSoundOn] = useState(true)
-  const [foundStars, setFoundStars] = useState<string[]>(() =>
-    readStoredList(starsStorageKey).filter((id) =>
-      (hiddenStarIds as readonly string[]).includes(id),
+  const [foundStars, setFoundStars] = useState<HiddenStarId[]>(() =>
+    readStoredList(starsStorageKey).filter((id): id is HiddenStarId =>
+      validStarIds.includes(id),
     ),
   )
   const prefersReducedMotion = useReducedMotion()
@@ -132,8 +143,11 @@ function App() {
     const next = [...foundStars, id]
     setFoundStars(next)
     writeStoredList(starsStorageKey, next)
-    setStarWish({ order: next.length, key: Date.now() })
-    playChime(soundOn, 1.25)
+    if (id !== giftPageStarId) {
+      const order = hiddenStarIds.filter((starId) => next.includes(starId)).length
+      setStarWish({ order, key: Date.now() })
+    }
+    playStarPickup(soundOn)
   }
 
   const toggleLights = () => {
@@ -196,7 +210,7 @@ function App() {
         <div className="masthead__details">
           <span className="season">REYES <span aria-hidden="true">·</span> 2027</span>
           <div className="masthead__names">
-            <button className="masthead__name" type="button" data-firework-show>Carles</button>
+            <button className="masthead__name" type="button" data-firework-show>Carlos</button>
             <span aria-hidden="true">&amp;</span>
             <button className="masthead__name" type="button" data-firework-show>Lydia</button>
           </div>
@@ -214,7 +228,12 @@ function App() {
             exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.3 }}
           >
-            <GiftSelection onBack={returnToWelcome} />
+            <GiftSelection
+              onBack={returnToWelcome}
+              foundStars={foundStars}
+              starsGlow={lightsDark}
+              onFindStar={findStar}
+            />
           </motion.div>
         ) : showQuiz ? (
           <motion.div
@@ -228,6 +247,7 @@ function App() {
             <TravelQuiz
               onExit={returnToWelcome}
               onRedeem={() => setShowGiftSelection(true)}
+              extraPrizeUnlocked={hiddenStarIds.every((id) => foundStars.includes(id))}
             />
           </motion.div>
         ) : (
@@ -293,7 +313,12 @@ function App() {
               id="welcome-moments"
               aria-labelledby="welcome-moments-title"
             >
-              <HiddenStar id="moments" found={foundStars.includes('moments')} onFind={findStar} />
+              <HiddenStar
+                id="moments"
+                found={foundStars.includes('moments')}
+                glowing={lightsDark}
+                onFind={findStar}
+              />
               <p className="welcome-section__eyebrow">UNA NOCHE ESPECIAL</p>
               <h2 id="welcome-moments-title">Pequeños momentos, mucha magia</h2>
               <p className="welcome-section__intro">
@@ -345,7 +370,12 @@ function App() {
             <PhotoGallery photos={memories} />
 
             <section className="welcome__magic-section" aria-labelledby="memory-tree-title">
-              <HiddenStar id="tree" found={foundStars.includes('tree')} onFind={findStar} />
+              <HiddenStar
+                id="tree"
+                found={foundStars.includes('tree')}
+                glowing={lightsDark}
+                onFind={findStar}
+              />
               <p className="welcome-section__eyebrow">EL ÁRBOL DE LOS RECUERDOS</p>
               <h2 id="memory-tree-title" className="welcome__magic-title">
                 Cada bola guarda algo para ti
@@ -370,7 +400,12 @@ function App() {
             </section>
 
             <section className="welcome__magic-section" aria-labelledby="fireplace-title">
-              <HiddenStar id="fireplace" found={foundStars.includes('fireplace')} onFind={findStar} />
+              <HiddenStar
+                id="fireplace"
+                found={foundStars.includes('fireplace')}
+                glowing={lightsDark}
+                onFind={findStar}
+              />
               <p className="welcome-section__eyebrow">LA CHIMENEA DE LOS DESEOS</p>
               <h2 id="fireplace-title" className="welcome__magic-title">
                 Pide un deseo y deja que vuele
@@ -378,7 +413,10 @@ function App() {
               <WishFireplace soundOn={soundOn} />
             </section>
 
-            <HiddenStarsProgress found={foundStars.length} total={hiddenStarIds.length} />
+            <HiddenStarsProgress
+              found={hiddenStarIds.filter((id) => foundStars.includes(id)).length}
+              total={hiddenStarIds.length}
+            />
             {starWish ? (
               <StarWishPopup key={starWish.key} order={starWish.order} onClose={closeStarWish} />
             ) : null}

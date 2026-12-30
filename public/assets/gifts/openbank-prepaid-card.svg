@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+  <defs>
+    <linearGradient id="card" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#df243d"/>
+      <stop offset="1" stop-color="#941c3c"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" x2="1">
+      <stop stop-color="#fff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" rx="26" fill="#f4eee5"/>
+  <rect x="24" y="24" width="432" height="272" rx="22" fill="url(#card)"/>
+  <path d="M24 46a22 22 0 0 1 22-22h190L24 236z" fill="url(#shine)"/>
+  <circle cx="412" cy="72" r="44" fill="#f8d78e" fill-opacity=".12"/>
+  <circle cx="412" cy="72" r="28" fill="#f8d78e" fill-opacity=".12"/>
+  <text x="54" y="82" fill="#fff" font-family="Arial, sans-serif" font-size="26" font-weight="700">Openbank</text>
+  <rect x="56" y="128" width="48" height="36" rx="6" fill="#e9d39b"/>
+  <path d="M72 128v36m16-36v36M56 146h48" fill="none" stroke="#ad9257" stroke-width="2"/>
+  <text x="56" y="218" fill="#fff" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2">TARJETA PREPAGO</text>
+  <text x="56" y="264" fill="#fff" font-family="Arial, sans-serif" font-size="30" font-weight="700">100 €</text>
+  <text x="424" y="264" fill="#fff" font-family="Arial, sans-serif" font-size="16" text-anchor="end">REGALO</text>
+</svg>

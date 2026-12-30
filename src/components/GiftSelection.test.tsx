@@ -1,7 +1,27 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+import type { HiddenStarId } from '../content/christmas'
 import GiftSelection from './GiftSelection'
+
+function renderGifts({
+  onBack = vi.fn(),
+  foundStars = [],
+  onFindStar = vi.fn(),
+}: {
+  onBack?: () => void
+  foundStars?: HiddenStarId[]
+  onFindStar?: (id: HiddenStarId) => void
+} = {}) {
+  return render(
+    <GiftSelection
+      onBack={onBack}
+      foundStars={foundStars}
+      starsGlow={false}
+      onFindStar={onFindStar}
+    />,
+  )
+}
 
 function getWrapping(card: HTMLElement) {
   const wrapping = card.querySelector('svg.gift-card__wrapping')
@@ -21,7 +41,7 @@ function scratch(wrapping: Element, y: number, endX = 480) {
 
 describe('GiftSelection', () => {
   it('lets each wrapped gift be scratched open independently', () => {
-    render(<GiftSelection onBack={vi.fn()} />)
+    renderGifts()
 
     const titles = [
       'El Barrio + sombrero',
@@ -50,7 +70,7 @@ describe('GiftSelection', () => {
   })
 
   it('distinguishes wrapped gifts without announcing their contents', () => {
-    render(<GiftSelection onBack={vi.fn()} />)
+    renderGifts()
 
     for (const [index, article] of screen.getAllByRole('article').entries()) {
       const position = index + 1
@@ -61,9 +81,49 @@ describe('GiftSelection', () => {
     }
   })
 
+  it('removes one chain for each found star and explains why the bonus card is locked', async () => {
+    const user = userEvent.setup()
+    renderGifts({ foundStars: ['moments'] })
+
+    const lockedCard = screen.getByRole('button', {
+      name: 'Premio extra bloqueado. 1 de 4 estrellas encontradas.',
+    })
+    expect(lockedCard).toHaveAttribute('aria-disabled', 'true')
+    expect(lockedCard).toHaveTextContent('1 de 4 estrellas encontradas')
+    expect(lockedCard.querySelectorAll('.gift-card__chain-lock')).toHaveLength(3)
+    expect(lockedCard.querySelector('.gift-card__wrapping')).not.toBeInTheDocument()
+    expect(lockedCard.querySelector('[role="progressbar"]')).not.toBeInTheDocument()
+    expect(screen.queryByText(/100 €/)).not.toBeInTheDocument()
+
+    await user.click(lockedCard)
+    expect(
+      within(lockedCard).getByRole('alert'),
+    ).toHaveTextContent('Hay que encontrar todas las estrellas escondidas antes.')
+  })
+
+  it('reveals the Openbank card only when the hidden-star bonus is unlocked', () => {
+    renderGifts({ foundStars: ['moments', 'tree', 'fireplace', 'gift-page'] })
+
+    const cards = screen.getAllByRole('article')
+    expect(cards).toHaveLength(6)
+    const bonusCard = within(cards[5])
+    expect(bonusCard.queryByRole('heading', { name: 'Tarjeta regalo Openbank' })).not.toBeInTheDocument()
+
+    const wrapping = getWrapping(cards[5])
+    for (const y of [40, 120, 200, 280]) scratch(wrapping, y)
+
+    expect(
+      bonusCard.getByRole('heading', { name: 'Tarjeta regalo Openbank' }),
+    ).toBeInTheDocument()
+    expect(bonusCard.getByText(/100 €/)).toBeInTheDocument()
+    expect(bonusCard.getByText(/tarjeta prepago de Openbank que he puesto a tu nombre/i))
+      .toBeInTheDocument()
+    expect(screen.getByText('1 de 6 regalos descubiertos')).toBeInTheDocument()
+  })
+
   it('does not count clicks, stationary touches, hover or key presses as scratching', async () => {
     const user = userEvent.setup()
-    render(<GiftSelection onBack={vi.fn()} />)
+    renderGifts()
 
     const firstCard = screen.getAllByRole('article')[0]
     const card = within(firstCard)
@@ -85,7 +145,7 @@ describe('GiftSelection', () => {
   })
 
   it('keeps the gift wrapped at 79% and opens when a touch drag reaches 80%', () => {
-    render(<GiftSelection onBack={vi.fn()} />)
+    renderGifts()
 
     const firstCard = screen.getAllByRole('article')[0]
     const card = within(firstCard)
@@ -107,7 +167,7 @@ describe('GiftSelection', () => {
   it('returns to the previous screen when requested', async () => {
     const user = userEvent.setup()
     const onBack = vi.fn()
-    render(<GiftSelection onBack={onBack} />)
+    renderGifts({ onBack })
 
     await user.click(screen.getByRole('button', { name: 'Volver al inicio' }))
 

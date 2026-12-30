@@ -202,7 +202,7 @@ export default function IntroLoader() {
           <Crown className="intro__crown" size={30} aria-hidden="true" />
           <h2 id="contract-title">Contrato de Reyes</h2>
           <ol>
-            <li>Esta web la ha hecho Carles a mano, con mucho cariño y alguna que otra madrugada.</li>
+            <li>Esta web la ha hecho Carlos a mano, con mucho cariño y alguna que otra madrugada.</li>
             <li>
               Usamos una cookie para recordar que has firmado este contrato; tus fotos y avances se
               guardan en caché para que la próxima vez todo cargue al momento.
@@ -210,7 +210,7 @@ export default function IntroLoader() {
             <li>Los Reyes no aceptan devoluciones, cambios ni peticiones de iPhone.</li>
           </ol>
           <p className="intro__copyright">
-            © {year} Carles · Todos los derechos reservados. Prohibida su copia sin un beso a cambio.
+            © {year} Carlos · Todos los derechos reservados. Prohibida su copia sin un beso a cambio.
           </p>
           <button ref={actionRef} className="intro__action" type="button" onClick={enter}>
             <Sparkles size={17} aria-hidden="true" />
@@ -226,7 +226,7 @@ export default function IntroLoader() {
             <Sparkles size={17} aria-hidden="true" />
             Entrar
           </button>
-          <p className="intro__copyright">© {year} Carles · Todos los derechos reservados</p>
+          <p className="intro__copyright">© {year} Carlos · Todos los derechos reservados</p>
         </div>
       )}
     </div>,

@@ -9,6 +9,8 @@ export interface RoyalKing {
   height: number
   /** Pixel boxes [x0, y0, x1, y1] where a neighbouring camel peeks into the riding frame. */
   strays?: Array<[number, number, number, number]>
+  /** Seconds [from, to] of a baked-in crossfade; the last clean frame is held instead. */
+  holdFrame?: [number, number]
 }
 
 export const royalKings: RoyalKing[] = [
@@ -17,8 +19,9 @@ export const royalKings: RoyalKing[] = [
     name: 'Melchor',
     rider: '/assets/animacion/melchor-montado.webp',
     dance: '/assets/animacion/melchor-baile.mp4',
-        width: 612,
+    width: 612,
     height: 640,
+    holdFrame: [9.69, 9.9],
   },
   {
     id: 'gaspar',

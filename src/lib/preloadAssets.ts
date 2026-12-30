@@ -4,7 +4,12 @@ import { giftImages } from '../content/gifts'
 import { kingRiderImages } from '../content/kings'
 import christmasTree from '../assets/christmas-tree.svg'
 
-const quizImages = ['/assets/trips/sevilla-airesur.jpg', '/assets/trips/praga-tren.jpg']
+const quizImages = [
+  '/assets/trips/sevilla-airesur.jpg',
+  '/assets/trips/praga-tren.jpg',
+  '/assets/trips/polonia-tren-espejo.jpg',
+  '/assets/trips/polonia-tren-dormido.jpg',
+]
 const backgroundVideos = ['/assets/trips/lidia-canarias.mp4']
 
 export const imageSources = [

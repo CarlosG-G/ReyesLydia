@@ -129,7 +129,15 @@ export default function RoyalCaravan() {
         if (runner.renderer === undefined) {
           runner.renderer = createChromaKeyRenderer(canvas, royalKings[index].strays)
         }
-        if (runner.renderer && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+        const hold = royalKings[index].holdFrame
+        const holding =
+          !!hold && king.classList.contains('is-live') &&
+          video.currentTime >= hold[0] && video.currentTime < hold[1]
+        if (
+          !holding &&
+          runner.renderer &&
+          video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA
+        ) {
           runner.renderer.draw(video, strayMaskAt(video))
           king.classList.add('is-live')
         }

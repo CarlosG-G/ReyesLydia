@@ -266,15 +266,17 @@ export function ChristmasLights({ on, onToggle }: { on: boolean; onToggle: () =>
 export function HiddenStar({
   id,
   found,
+  glowing,
   onFind,
 }: {
   id: HiddenStarId
   found: boolean
+  glowing: boolean
   onFind: (id: HiddenStarId) => void
 }) {
   return (
     <button
-      className={`hidden-star hidden-star--${id}${found ? ' hidden-star--found' : ''}`}
+      className={`hidden-star hidden-star--${id}${found ? ' hidden-star--found' : ''}${glowing ? ' hidden-star--lit' : ''}`}
       type="button"
       aria-label={found ? 'Estrella encontrada' : 'Estrella escondida'}
       disabled={found}

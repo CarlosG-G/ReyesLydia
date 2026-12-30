@@ -21,7 +21,7 @@ export const storyChapters: StoryChapter[] = [
       'Para mí es mucho más que una pareja: es una compañera de vida, es mi ilusión, mi esperanza y mi camino. Es la persona que más amo en el mundo y la que me da fuerzas cada día.',
       'Es extraño, pero cuando me mira y yo la miro me siento fuerte y, a la vez, débil; me siento emocionado y, al mismo tiempo, aterrorizado. La verdad es que no sé lo que siento. Solo sé qué clase de hombre quiero ser.',
     ],
-    signature: 'Carles',
+    signature: 'Carlos',
   },
 ]
 
