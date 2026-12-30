@@ -17,6 +17,18 @@ const GIFT_MEMORIES = [
     alt: 'Lidia con cara de dormida sentada en el tren rumbo a Poznań',
     caption: 'Medio dormida, pero rumbo a Poznań.',
   },
+  {
+    title: 'Los dos en el tren',
+    src: '/assets/trips/polonia-tren-espejo.jpg',
+    alt: 'Carlos y Lidia haciéndose una foto en el espejo del tren en Polonia',
+    caption: 'Los dos, rumbo a Poznań.',
+  },
+  {
+    title: 'Yo también caí',
+    src: '/assets/trips/polonia-tren-dormido.jpg',
+    alt: 'Carlos dormido en su asiento del tren en Polonia',
+    caption: 'Aguantando como un campeón… hasta que me dormí.',
+  },
 ]
 const RETRY_TAP_TARGET = 10
 const RETRY_WINDOW_MS = 3000
